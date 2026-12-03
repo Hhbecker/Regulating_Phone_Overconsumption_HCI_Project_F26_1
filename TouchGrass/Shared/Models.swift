@@ -31,10 +31,10 @@ enum ObstacleKind: String, Codable, CaseIterable, Identifiable {
 
     var detail: String {
         switch self {
-        case .timer: "Wait out 10 seconds before the app opens."
+        case .timer: "Wait out a timer before the app opens."
         case .puzzle: "Slide the tiles back into order, 1 to 8."
         case .math: "Solve one problem in your head, correctly."
-        case .steps: "Hit 1,000 steps today to unlock."
+        case .steps: "Hit your step goal today to unlock."
         case .grayscale: "The app opens in black and white."
         }
     }
@@ -55,6 +55,11 @@ enum Trigger: Codable, Equatable {
     case afterMinutes(Int)
 }
 
+enum StepGoal {
+    static let minimum = 1_000
+    static let maximum = 50_000
+}
+
 struct Rule: Codable, Identifiable, Equatable {
     var id = UUID()
     var name = "New rule"
@@ -66,6 +71,10 @@ struct Rule: Codable, Identifiable, Equatable {
     var start = DateComponents(hour: 22, minute: 0)
     var end = DateComponents(hour: 2, minute: 0)
     var unlockMinutes = 15                            // Screen Time schedules can't be shorter than 15 min
+    var stepGoal: Int? = nil                          // nil = use the minimum
+
+    /// What the obstacle actually uses; never below the minimum.
+    var effectiveStepGoal: Int { max(StepGoal.minimum, stepGoal ?? StepGoal.minimum) }
     var isEnabled = true
 
     var appCount: Int {

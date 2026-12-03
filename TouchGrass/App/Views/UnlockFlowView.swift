@@ -25,7 +25,7 @@ struct UnlockFlowView: View {
                     }
                     .padding(.horizontal, 24)
                     .padding(.top, 20)
-                    ObstacleView(kind: rule.obstacles[step]) {
+                    ObstacleView(kind: rule.obstacles[step], stepGoal: rule.effectiveStepGoal) {
                         withAnimation { step += 1 }
                     }
                     .id(step)    // fresh state for each obstacle

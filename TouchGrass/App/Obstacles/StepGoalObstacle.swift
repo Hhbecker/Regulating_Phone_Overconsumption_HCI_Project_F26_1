@@ -4,12 +4,13 @@ import SwiftUI
 import CoreMotion
 
 struct StepGoalObstacle: View {
-    var goal = 1_000
+    var goal = StepGoal.minimum
     var onComplete: () -> Void
     @State private var steps: Int?
     @State private var unavailable = false
     @State private var pedometer = CMPedometer()
-
+    private var target: Int { max(StepGoal.minimum, goal) }
+    
     var body: some View {
         VStack(spacing: 16) {
             if unavailable {
@@ -21,12 +22,12 @@ struct StepGoalObstacle: View {
                     .buttonStyle(TGPrimaryButtonStyle())
                 #endif
             } else if let steps {
-                ProgressView(value: Double(min(steps, goal)), total: Double(goal))
+                ProgressView(value: Double(min(steps, target)), total: Double(target))
                     .tint(Color.tgForest)
-                Text("\(steps) of \(goal) steps today")
+                Text("\(steps) of \(target) steps today")
                     .font(.title3.bold())
                     .foregroundStyle(Color.tgInk)
-                if steps >= goal {
+                if steps >= target {
                     Button("Continue", action: onComplete)
                         .buttonStyle(TGPrimaryButtonStyle())
                 } else {

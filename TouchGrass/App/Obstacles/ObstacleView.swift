@@ -4,6 +4,7 @@ import SwiftUI
 
 struct ObstacleView: View {
     let kind: ObstacleKind
+    var stepGoal: Int = StepGoal.minimum
     var onComplete: () -> Void
 
     var body: some View {
@@ -21,7 +22,7 @@ struct ObstacleView: View {
             case .timer:     CountdownObstacle(seconds: 10, onComplete: onComplete)
             case .puzzle:    SlidingPuzzleObstacle(onComplete: onComplete)
             case .math:      MathObstacle(onComplete: onComplete)
-            case .steps:     StepGoalObstacle(onComplete: onComplete)
+            case .steps:     StepGoalObstacle(goal: stepGoal, onComplete: onComplete)
             case .grayscale: GrayscaleObstacle(onComplete: onComplete)
             }
             Spacer(minLength: 0)

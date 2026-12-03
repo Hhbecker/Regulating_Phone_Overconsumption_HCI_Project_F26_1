@@ -59,7 +59,7 @@ struct RuleEditorView: View {
                     }
                     
                     if rule.obstacles.contains(.steps) {
-                        card("Step goal", subtitle: "Steps to walk today before the app unlocks. Minimum 1,000.") {
+                        card("Step goal", subtitle: "Steps to walk today before the app unlocks. Between 1,000 and 50,000.") {
                             Stepper(
                                 "\(rule.effectiveStepGoal.formatted()) steps",
                                 value: stepGoalBinding,

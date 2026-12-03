@@ -3,7 +3,7 @@
 import SwiftUI
 import UserNotifications
 
-struct OnboardingFlow: View {
+struct WelcomePage: View {
     @AppStorage("didOnboard") private var didOnboard = false
     @State private var path: [Step] = []
 
@@ -15,9 +15,12 @@ struct OnboardingFlow: View {
                 .navigationDestination(for: Step.self) { step in
                     switch step {
                     case .obstacles: ObstacleMenuView { path.append(.permissions) }
-                    case .permissions: PermissionsView { didOnboard = true }
+                    case .permissions: PermissionsView { withAnimation(.easeInOut(duration: 0.35)) { didOnboard = true } }
                     }
                 }
+        }
+        .onChange(of: didOnboard) { _, done in
+            if !done { path = [] }   // replaying onboarding starts back at the welcome screen
         }
     }
 }
@@ -49,7 +52,7 @@ struct WelcomeView: View {
                 VStack(alignment: .leading, spacing: 16) {
                     Text("TouchGrass")
                         .font(.system(size: 46, weight: .bold))   // Outfit in the prototype
-                    Text("Welcome to TouchGrass, look through our menu of digital obstacles, then choose which social media apps to apply them to.")
+                    Text("Welcome to TouchGrass! Look through our menu of digital obstacles, then choose which social media apps to apply them to.")
                         .font(.system(size: 21, weight: .medium))
                         .fixedSize(horizontal: false, vertical: true)
                 }

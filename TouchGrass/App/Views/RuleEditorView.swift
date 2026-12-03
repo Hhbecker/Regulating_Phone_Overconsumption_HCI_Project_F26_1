@@ -57,6 +57,24 @@ struct RuleEditorView: View {
                             }
                         }
                     }
+                    
+                    if rule.obstacles.contains(.steps) {
+                        card("Step goal", subtitle: "Steps to walk today before the app unlocks. Between 1,000 and 50,000.") {
+                            Stepper(
+                                "\(rule.effectiveStepGoal.formatted()) steps",
+                                value: stepGoalBinding,
+                                in: StepGoal.minimum...StepGoal.maximum,
+                                step: 500
+                            )
+                            HStack(spacing: 8) {
+                                ForEach([2_500, 5_000, 10_000], id: \.self) { value in
+                                    Chip(title: value.formatted(), selected: rule.effectiveStepGoal == value) {
+                                        rule.stepGoal = value
+                                    }
+                                }
+                            }
+                        }
+                    }
 
                     card("2 · When it kicks in") {
                         HStack(spacing: 10) {
@@ -134,7 +152,14 @@ struct RuleEditorView: View {
     }
 
     // MARK: - Pieces
-
+    
+    private var stepGoalBinding: Binding<Int> {
+        Binding(
+            get: { rule.effectiveStepGoal },
+            set: { rule.stepGoal = max(StepGoal.minimum, $0) }
+        )
+    }
+    
     private func card<Content: View>(_ title: String, subtitle: String? = nil,
                                      @ViewBuilder content: () -> Content) -> some View {
         VStack(alignment: .leading, spacing: 12) {

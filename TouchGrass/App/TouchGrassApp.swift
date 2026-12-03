@@ -1,4 +1,4 @@
-//  TouchGrassApp.swift  — replaces the one Xcode generated.
+//  TouchGrassApp.swift
 
 import SwiftUI
 import UserNotifications
@@ -9,32 +9,64 @@ struct TouchGrassApp: App {
     @UIApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
     @StateObject private var store = RuleStore()
     @ObservedObject private var screenTime = ScreenTimeManager.shared
-    @ObservedObject private var router = Router.shared
-    @AppStorage("didOnboard") private var didOnboard = false
     @Environment(\.scenePhase) private var scenePhase
 
     var body: some Scene {
         WindowGroup {
-            Group {
-                if didOnboard { HomeView() } else { OnboardingFlow() }
-            }
-            .tint(.tgForest)
-            .environmentObject(store)
-            .environmentObject(screenTime)
-            .sheet(item: $router.unlockRule) { rule in
-                UnlockFlowView(rule: rule)
-                    .environmentObject(screenTime)
-                    .interactiveDismissDisabled()
-            }
+            RootView()
+                .environmentObject(store)
+                .environmentObject(screenTime)
         }
         .onChange(of: scenePhase) { _, phase in
             if phase == .active {
                 screenTime.refreshStatus()
-                router.checkPendingUnlock()
+                Router.shared.checkPendingUnlock()
             }
         }
     }
 }
+
+struct RootView: View {
+    @EnvironmentObject private var screenTime: ScreenTimeManager
+    @ObservedObject private var router = Router.shared
+    @AppStorage("didOnboard") private var didOnboard = false
+    @State private var showRules: Bool          // drives the slide
+
+    init() {
+        // Start in the right place on launch, with no animation.
+        _showRules = State(initialValue: UserDefaults.standard.bool(forKey: "didOnboard"))
+    }
+
+    var body: some View {
+        GeometryReader { geo in
+            ZStack {
+                WelcomePage()
+                    .offset(x: showRules ? -geo.size.width : 0)
+                    .allowsHitTesting(!showRules)
+                    .accessibilityHidden(showRules)
+
+                RulesPage()
+                    .offset(x: showRules ? 0 : geo.size.width)
+                    .allowsHitTesting(showRules)
+                    .accessibilityHidden(!showRules)
+            }
+            .frame(width: geo.size.width, height: geo.size.height)
+        }
+        .background(Color.tgMint.ignoresSafeArea())
+        .tint(.tgForest)
+        .onChange(of: didOnboard) { _, newValue in
+            withAnimation(.easeInOut(duration: 0.4)) {
+                showRules = newValue
+            }
+        }
+        .sheet(item: $router.unlockRule) { rule in
+            UnlockFlowView(rule: rule)
+                .environmentObject(screenTime)
+                .interactiveDismissDisabled()
+        }
+    }
+}
+
 
 /// Decides which sheet to show when the app opens from a shield notification.
 @MainActor

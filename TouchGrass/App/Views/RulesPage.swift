@@ -2,10 +2,15 @@
 
 import SwiftUI
 
-struct HomeView: View {
+struct RulesPage: View {
     @EnvironmentObject private var store: RuleStore
     @EnvironmentObject private var screenTime: ScreenTimeManager
     @State private var editing: Rule?
+
+    #if DEBUG
+    // Same key the root view uses. Setting it to false swaps the root back to WelcomePage.
+    @AppStorage("didOnboard") private var didOnboard = true
+    #endif
 
     var body: some View {
         NavigationStack {
@@ -36,14 +41,16 @@ struct HomeView: View {
                 Section {
                     NavigationLink("Try the obstacles") { ObstacleMenuView() }
                 }
-                
-                Section {
-                    NavigationLink("Go home") { OnboardingFlow() }
+
+                #if DEBUG
+                Section("Debug") {
+                    Button("Replay onboarding") {withAnimation(.easeInOut(duration: 0.35)) { didOnboard = false }}
                 }
+                #endif
             }
             .scrollContentBackground(.hidden)
             .background(Color.tgMint.ignoresSafeArea())
-            .navigationTitle("TouchGrass")
+            .navigationTitle("Your Rules")
             .toolbar {
                 Button { editing = Rule() } label: { Image(systemName: "plus") }
             }

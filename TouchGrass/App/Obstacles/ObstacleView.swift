@@ -5,8 +5,9 @@ import SwiftUI
 struct ObstacleView: View {
     let kind: ObstacleKind
     var stepGoal: Int = StepGoal.minimum
+    var timerSeconds: Int = TimerLength.standard
     var onComplete: () -> Void
-
+    
     var body: some View {
         VStack(spacing: 24) {
             Image(systemName: kind.symbol)
@@ -19,7 +20,7 @@ struct ObstacleView: View {
                 .foregroundStyle(Color.tgInk)
 
             switch kind {
-            case .timer:     CountdownObstacle(seconds: 10, onComplete: onComplete)
+            case .timer: CountdownObstacle(seconds: timerSeconds, onComplete: onComplete)
             case .puzzle:    SlidingPuzzleObstacle(onComplete: onComplete)
             case .math:      MathObstacle(onComplete: onComplete)
             case .steps:     StepGoalObstacle(goal: stepGoal, onComplete: onComplete)

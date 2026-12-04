@@ -60,6 +60,20 @@ enum StepGoal {
     static let maximum = 50_000
 }
 
+enum TimerLength {
+    static let minimum = 5
+    static let maximum = 1800
+    static let standard = 10
+
+    /// "10 seconds", "1 min", "1 min 30 sec"
+    static func label(_ seconds: Int) -> String {
+        if seconds < 60 { return "\(seconds) seconds" }
+        let minutes = seconds / 60
+        let rest = seconds % 60
+        return rest == 0 ? "\(minutes) min" : "\(minutes) min \(rest) sec"
+    }
+}
+
 struct Rule: Codable, Identifiable, Equatable {
     var id = UUID()
     var name = "New rule"
@@ -72,7 +86,12 @@ struct Rule: Codable, Identifiable, Equatable {
     var end = DateComponents(hour: 2, minute: 0)
     var unlockMinutes = 15                            // Screen Time schedules can't be shorter than 15 min
     var stepGoal: Int? = nil                          // nil = use the minimum
+    var timerSeconds: Int? = nil                      // nil = use the standard 10 seconds
 
+    var effectiveTimerSeconds: Int {
+        min(TimerLength.maximum, max(TimerLength.minimum, timerSeconds ?? TimerLength.standard))
+    }
+    
     /// What the obstacle actually uses; never below the minimum.
     var effectiveStepGoal: Int { max(StepGoal.minimum, stepGoal ?? StepGoal.minimum) }
     var isEnabled = true

@@ -58,6 +58,26 @@ struct RuleEditorView: View {
                         }
                     }
                     
+                    if rule.obstacles.contains(.timer) {
+                        card("Timer length", subtitle: "How long to wait before the app opens.") {
+                            Stepper(
+                                TimerLength.label(rule.effectiveTimerSeconds),
+                                value: timerBinding,
+                                in: TimerLength.minimum...TimerLength.maximum,
+                                step: 5
+                            )
+                            LazyVGrid(columns: [GridItem(.adaptive(minimum: 80), alignment: .leading)],
+                                      alignment: .leading, spacing: 10) {
+                                ForEach([10, 30, 60, 120, 300, 600, 900, 1200, 1800], id: \.self) { value in
+                                    Chip(title: value < 60 ? "\(value)s" : "\(value / 60) min",
+                                         selected: rule.effectiveTimerSeconds == value) {
+                                        rule.timerSeconds = value
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    
                     if rule.obstacles.contains(.steps) {
                         card("Step goal", subtitle: "Steps to walk today before the app unlocks. Between 1,000 and 50,000.") {
                             Stepper(
@@ -160,6 +180,13 @@ struct RuleEditorView: View {
         )
     }
     
+    private var timerBinding: Binding<Int> {
+        Binding(
+            get: { rule.effectiveTimerSeconds },
+            set: { rule.timerSeconds = min(TimerLength.maximum, max(TimerLength.minimum, $0)) }
+        )
+    }
+    
     private func card<Content: View>(_ title: String, subtitle: String? = nil,
                                      @ViewBuilder content: () -> Content) -> some View {
         VStack(alignment: .leading, spacing: 12) {
@@ -189,13 +216,19 @@ struct RuleEditorView: View {
     }
 
     private func preset(_ title: String, _ days: Set<Int>) -> some View {
-        Button(title) { rule.weekdays = days }
-            .font(.caption.bold())
-            .padding(.horizontal, 12)
-            .padding(.vertical, 8)
-            .background(Capsule().fill(Color.tgChip))
-            .foregroundStyle(Color.tgForest)
-            .buttonStyle(.plain)
+        let selected = rule.weekdays == days
+        return Button {
+            rule.weekdays = days
+        } label: {
+            Text(title)
+                .font(.caption.bold())
+                .padding(.horizontal, 12)
+                .padding(.vertical, 8)
+                .foregroundStyle(selected ? Color.white : Color.tgForest)
+                .background(Capsule().fill(selected ? Color.tgForest : Color.tgChip))
+        }
+        .buttonStyle(.plain)
+        .animation(nil, value: selected)
     }
 
     private func time(_ keyPath: WritableKeyPath<Rule, DateComponents>) -> Binding<Date> {

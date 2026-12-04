@@ -74,7 +74,13 @@ struct RuleRow: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
             Text(rule.name).font(.headline).foregroundStyle(Color.tgInk)
-            Text(rule.obstacles.map(\.shortTitle).joined(separator: " → "))
+            Text(rule.obstacles.map { kind in
+                    switch kind {
+                    case .steps: "Steps (\(rule.effectiveStepGoal.formatted()))"
+                    case .timer: "Timer (\(TimerLength.label(rule.effectiveTimerSeconds)))"
+                    default: kind.shortTitle
+                    }
+                }.joined(separator: " → "))
                 .font(.subheadline)
             Text("\(triggerText) · \(rule.appCount) app\(rule.appCount == 1 ? "" : "s")")
                 .font(.caption)

@@ -20,5 +20,9 @@ The problem we have identified is that many people spend a lot of time on their 
 
 We plan to interview mobile phone users and investigate app usage, emotions relating to scrolling, overall satisfaction with time spent on the phone, etc. Based on our findings, we will design an app that addresses interviewee concerns. This problem affects most people, so we hope to find a solution that is widely effective. 
 
+**Dependencies**
+- XCode
+- iOS device
+
 *Note: this is Phase 1: Research & Planning*
 

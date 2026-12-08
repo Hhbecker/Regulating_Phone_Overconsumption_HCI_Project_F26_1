@@ -11,6 +11,7 @@ struct RuleEditorView: View {
     @State private var usesDelay: Bool
     @State private var delayMinutes: Int
     @State private var showPicker = false
+    @State private var confirmingDelete = false
 
     init(rule: Rule) {
         _rule = State(initialValue: rule)
@@ -27,24 +28,40 @@ struct RuleEditorView: View {
     private let dayOrder = [2, 3, 4, 5, 6, 7, 1]
     private let dayLetters = ["M", "T", "W", "T", "F", "S", "S"]
 
+    // MARK: - Validation
+
     private var trimmedName: String {
         rule.name.trimmingCharacters(in: .whitespacesAndNewlines)
     }
     private var nameIsEmpty: Bool { trimmedName.isEmpty }
     private var nameTaken: Bool { store.isNameTaken(rule.name, excluding: rule.id) }
 
-    /// The first thing stopping a save, or nil if the rule is ready.
-    private var saveHint: String? {
+    /// True when this rule has already been saved (not a brand-new one).
+    private var isExisting: Bool { store.rules.contains { $0.id == rule.id } }
+
+    private var nameWarning: String? {
         if nameIsEmpty { return "Give the rule a name." }
         if nameTaken { return "Another rule already uses that name." }
-        if rule.obstacles.isEmpty { return "Pick at least one obstacle." }
-        #if !targetEnvironment(simulator)
-        if rule.appCount == 0 { return "Choose at least one app to save." }
-        #endif
         return nil
     }
 
-    private var canSave: Bool { saveHint == nil }
+    private var obstaclesWarning: String? {
+        rule.obstacles.isEmpty ? "Pick at least one obstacle." : nil
+    }
+
+    private var appsWarning: String? {
+        #if targetEnvironment(simulator)
+        return nil                       // the app picker doesn't work in the simulator
+        #else
+        return rule.appCount == 0 ? "Choose at least one app." : nil
+        #endif
+    }
+
+    private var canSave: Bool {
+        nameWarning == nil && obstaclesWarning == nil && appsWarning == nil
+    }
+
+    // MARK: - Body
 
     var body: some View {
         NavigationStack {
@@ -53,11 +70,7 @@ struct RuleEditorView: View {
                     card("Name") {
                         TextField("Rule name", text: $rule.name)
                             .textFieldStyle(.roundedBorder)
-                        if nameTaken {
-                            Text("Another rule already uses that name.")
-                                .font(.footnote.bold())
-                                .foregroundStyle(.red)
-                        }
+                        warning(nameWarning)
                     }
 
                     card("1 · Obstacles", subtitle: "Pick one or more. They run in this order.") {
@@ -72,8 +85,9 @@ struct RuleEditorView: View {
                                 }
                             }
                         }
+                        warning(obstaclesWarning)
                     }
-                    
+
                     if rule.obstacles.contains(.timer) {
                         card("Timer length", subtitle: "How long to wait before the app opens.") {
                             Stepper(
@@ -93,7 +107,7 @@ struct RuleEditorView: View {
                             }
                         }
                     }
-                    
+
                     if rule.obstacles.contains(.steps) {
                         card("Step goal", subtitle: "Steps to walk today before the app unlocks. Between 1,000 and 50,000.") {
                             Stepper(
@@ -152,10 +166,23 @@ struct RuleEditorView: View {
                                   systemImage: "apps.iphone")
                         }
                         .buttonStyle(.bordered)
+                        warning(appsWarning)
                     }
 
                     card("5 · Unlock for", subtitle: "How long an app stays open after you clear the obstacles.") {
                         Stepper("\(rule.unlockMinutes) minutes", value: $rule.unlockMinutes, in: 15...120, step: 5)
+                    }
+
+                    if isExisting {
+                        Button(role: .destructive) {
+                            confirmingDelete = true
+                        } label: {
+                            Label("Delete rule", systemImage: "trash")
+                                .font(.subheadline.bold())
+                                .frame(maxWidth: .infinity, minHeight: 48)
+                        }
+                        .buttonStyle(.bordered)
+                        .tint(.red)
                     }
                 }
                 .padding(20)
@@ -169,45 +196,55 @@ struct RuleEditorView: View {
                 }
             }
             .safeAreaInset(edge: .bottom) {
-                VStack(spacing: 8) {
-                    if let saveHint {
-                                Text(saveHint)
-                                    .font(.footnote.bold())
-                                    .foregroundStyle(Color.tgMuted)
-                    }
-                    if !canSave {
-                        Text(rule.obstacles.isEmpty ? "Pick at least one obstacle." : "Choose at least one app to save.")
-                            .font(.footnote.bold())
-                            .foregroundStyle(Color.tgMuted)
-                    }
-                    Button("Save rule", action: save)
-                        .buttonStyle(TGPrimaryButtonStyle())
-                        .disabled(!canSave)
-                }
-                .padding(.horizontal, 20)
-                .padding(.bottom, 8)
-                .background(Color.tgMint)
+                Button("Save rule", action: save)
+                    .buttonStyle(TGPrimaryButtonStyle())
+                    .disabled(!canSave)
+                    .padding(.horizontal, 20)
+                    .padding(.bottom, 8)
+                    .background(Color.tgMint)
             }
             .familyActivityPicker(isPresented: $showPicker, selection: $rule.selection)
+            .confirmationDialog(
+                "Delete “\(trimmedName)”?",
+                isPresented: $confirmingDelete,
+                titleVisibility: .visible
+            ) {
+                Button("Delete rule", role: .destructive) {
+                    store.delete(rule)
+                    dismiss()
+                }
+                Button("Cancel", role: .cancel) { }
+            } message: {
+                Text("This removes the rule and stops its obstacles from appearing. This can’t be undone.")
+            }
         }
     }
 
     // MARK: - Pieces
-    
+
     private var stepGoalBinding: Binding<Int> {
         Binding(
             get: { rule.effectiveStepGoal },
             set: { rule.stepGoal = max(StepGoal.minimum, $0) }
         )
     }
-    
+
     private var timerBinding: Binding<Int> {
         Binding(
             get: { rule.effectiveTimerSeconds },
             set: { rule.timerSeconds = min(TimerLength.maximum, max(TimerLength.minimum, $0)) }
         )
     }
-    
+
+    @ViewBuilder
+    private func warning(_ text: String?) -> some View {
+        if let text {
+            Text(text)
+                .font(.footnote.bold())
+                .foregroundStyle(.red)
+        }
+    }
+
     private func card<Content: View>(_ title: String, subtitle: String? = nil,
                                      @ViewBuilder content: () -> Content) -> some View {
         VStack(alignment: .leading, spacing: 12) {

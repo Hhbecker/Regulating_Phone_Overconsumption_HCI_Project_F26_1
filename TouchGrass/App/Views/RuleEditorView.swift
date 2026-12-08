@@ -27,13 +27,24 @@ struct RuleEditorView: View {
     private let dayOrder = [2, 3, 4, 5, 6, 7, 1]
     private let dayLetters = ["M", "T", "W", "T", "F", "S", "S"]
 
-    private var canSave: Bool {
-        #if targetEnvironment(simulator)
-        return !rule.obstacles.isEmpty          // the app picker doesn't work in the simulator
-        #else
-        return !rule.obstacles.isEmpty && rule.appCount > 0
-        #endif
+    private var trimmedName: String {
+        rule.name.trimmingCharacters(in: .whitespacesAndNewlines)
     }
+    private var nameIsEmpty: Bool { trimmedName.isEmpty }
+    private var nameTaken: Bool { store.isNameTaken(rule.name, excluding: rule.id) }
+
+    /// The first thing stopping a save, or nil if the rule is ready.
+    private var saveHint: String? {
+        if nameIsEmpty { return "Give the rule a name." }
+        if nameTaken { return "Another rule already uses that name." }
+        if rule.obstacles.isEmpty { return "Pick at least one obstacle." }
+        #if !targetEnvironment(simulator)
+        if rule.appCount == 0 { return "Choose at least one app to save." }
+        #endif
+        return nil
+    }
+
+    private var canSave: Bool { saveHint == nil }
 
     var body: some View {
         NavigationStack {
@@ -42,6 +53,11 @@ struct RuleEditorView: View {
                     card("Name") {
                         TextField("Rule name", text: $rule.name)
                             .textFieldStyle(.roundedBorder)
+                        if nameTaken {
+                            Text("Another rule already uses that name.")
+                                .font(.footnote.bold())
+                                .foregroundStyle(.red)
+                        }
                     }
 
                     card("1 · Obstacles", subtitle: "Pick one or more. They run in this order.") {
@@ -154,6 +170,11 @@ struct RuleEditorView: View {
             }
             .safeAreaInset(edge: .bottom) {
                 VStack(spacing: 8) {
+                    if let saveHint {
+                                Text(saveHint)
+                                    .font(.footnote.bold())
+                                    .foregroundStyle(Color.tgMuted)
+                    }
                     if !canSave {
                         Text(rule.obstacles.isEmpty ? "Pick at least one obstacle." : "Choose at least one app to save.")
                             .font(.footnote.bold())
@@ -247,6 +268,7 @@ struct RuleEditorView: View {
     }
 
     private func save() {
+        rule.name = trimmedName
         rule.trigger = usesDelay ? .afterMinutes(delayMinutes) : .onOpen
         store.save(rule)
         dismiss()

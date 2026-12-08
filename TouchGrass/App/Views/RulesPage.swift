@@ -83,6 +83,17 @@ struct RulesPage: View {
             .sheet(item: $editing) { rule in
                 RuleEditorView(rule: rule)
             }
+            .overlay(alignment: .bottom) {
+                if let deleted = store.lastDeleted {
+                    UndoBanner(ruleName: deleted.rule.name) {
+                        withAnimation { store.undoDelete() }
+                    }
+                    .padding(.horizontal, 16)
+                    .padding(.bottom, 12)
+                    .transition(.move(edge: .bottom).combined(with: .opacity))
+                }
+            }
+            .animation(.easeInOut(duration: 0.25), value: store.lastDeleted?.rule.id)
             .confirmationDialog(
                 "Delete “\(ruleToDelete?.name ?? "")”?",
                 isPresented: Binding(
@@ -125,5 +136,28 @@ struct RuleRow: View {
         .padding(.vertical, 4)
         .frame(maxWidth: .infinity, alignment: .leading)   // stretch to the full width
         .contentShape(Rectangle())                         // the whole rectangle is tappable
+    }
+}
+
+struct UndoBanner: View {
+    let ruleName: String
+    let onUndo: () -> Void
+
+    var body: some View {
+        HStack(spacing: 12) {
+            Text("Deleted “\(ruleName)”")
+                .font(.subheadline.bold())
+                .foregroundStyle(.white)
+                .lineLimit(1)
+            Spacer(minLength: 8)
+            Button("Undo", action: onUndo)
+                .font(.subheadline.bold())
+                .foregroundStyle(Color.tgMint)
+                .frame(minHeight: 44)
+        }
+        .padding(.horizontal, 16)
+        .background(Color.tgForest, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .shadow(color: .black.opacity(0.15), radius: 8, y: 2)
+        .accessibilityElement(children: .combine)
     }
 }

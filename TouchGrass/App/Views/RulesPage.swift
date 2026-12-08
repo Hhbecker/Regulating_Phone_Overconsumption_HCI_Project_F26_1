@@ -1,4 +1,4 @@
-//  HomeView.swift — list of rules.
+//  RulesPage.swift — list of rules.
 
 import SwiftUI
 
@@ -6,6 +6,7 @@ struct RulesPage: View {
     @EnvironmentObject private var store: RuleStore
     @EnvironmentObject private var screenTime: ScreenTimeManager
     @State private var editing: Rule?
+    @State private var ruleToDelete: Rule?
 
     #if DEBUG
     // Same key the root view uses. Setting it to false swaps the root back to WelcomePage.
@@ -32,9 +33,26 @@ struct RulesPage: View {
                     ForEach(store.rules) { rule in
                         Button { editing = rule } label: { RuleRow(rule: rule) }
                             .buttonStyle(.plain)
-                    }
-                    .onDelete { offsets in
-                        offsets.map { store.rules[$0] }.forEach { store.delete($0) }
+                            .contextMenu {
+                                Button {
+                                    editing = rule
+                                } label: {
+                                    Label("Edit", systemImage: "pencil")
+                                }
+                                Button(role: .destructive) {
+                                    ruleToDelete = rule
+                                } label: {
+                                    Label("Delete", systemImage: "trash")
+                                }
+                            }
+                            .swipeActions(edge: .trailing, allowsFullSwipe: false) {
+                                Button {
+                                    ruleToDelete = rule
+                                } label: {
+                                    Label("Delete", systemImage: "trash")
+                                }
+                                .tint(.red)
+                            }
                     }
                 }
 
@@ -44,7 +62,9 @@ struct RulesPage: View {
 
                 #if DEBUG
                 Section("Debug") {
-                    Button("Replay onboarding") {withAnimation(.easeInOut(duration: 0.35)) { didOnboard = false }}
+                    Button("Replay onboarding") {
+                        withAnimation(.easeInOut(duration: 0.35)) { didOnboard = false }
+                    }
                 }
                 #endif
             }
@@ -52,10 +72,32 @@ struct RulesPage: View {
             .background(Color.tgMint.ignoresSafeArea())
             .navigationTitle("Your Rules")
             .toolbar {
-                Button { editing = Rule() } label: { Image(systemName: "plus") }
+                Button {
+                    var newRule = Rule()
+                    newRule.name = store.uniqueDefaultName()
+                    editing = newRule
+                } label: {
+                    Image(systemName: "plus")
+                }
             }
             .sheet(item: $editing) { rule in
                 RuleEditorView(rule: rule)
+            }
+            .confirmationDialog(
+                "Delete “\(ruleToDelete?.name ?? "")”?",
+                isPresented: Binding(
+                    get: { ruleToDelete != nil },
+                    set: { if !$0 { ruleToDelete = nil } }
+                ),
+                titleVisibility: .visible
+            ) {
+                Button("Delete rule", role: .destructive) {
+                    if let rule = ruleToDelete { store.delete(rule) }
+                    ruleToDelete = nil
+                }
+                Button("Cancel", role: .cancel) { ruleToDelete = nil }
+            } message: {
+                Text("This removes the rule and stops its obstacles from appearing. This can’t be undone.")
             }
         }
     }
@@ -72,16 +114,16 @@ struct RuleRow: View {
     }
 
     var body: some View {
-            VStack(alignment: .leading, spacing: 4) {
-                Text(rule.name).font(.headline).foregroundStyle(Color.tgInk)
-                Text(rule.obstacles.map(\.shortTitle).joined(separator: " → "))
-                    .font(.subheadline)
-                Text("\(triggerText) · \(rule.appCount) app\(rule.appCount == 1 ? "" : "s")")
-                    .font(.caption)
-                    .foregroundStyle(Color.tgMuted)
-            }
-            .padding(.vertical, 4)
-            .frame(maxWidth: .infinity, alignment: .leading)   // stretch to the full width
-            .contentShape(Rectangle())                         // the whole rectangle is tappable
+        VStack(alignment: .leading, spacing: 4) {
+            Text(rule.name).font(.headline).foregroundStyle(Color.tgInk)
+            Text(rule.obstacles.map(\.shortTitle).joined(separator: " → "))
+                .font(.subheadline)
+            Text("\(triggerText) · \(rule.appCount) app\(rule.appCount == 1 ? "" : "s")")
+                .font(.caption)
+                .foregroundStyle(Color.tgMuted)
         }
+        .padding(.vertical, 4)
+        .frame(maxWidth: .infinity, alignment: .leading)   // stretch to the full width
+        .contentShape(Rectangle())                         // the whole rectangle is tappable
     }
+}

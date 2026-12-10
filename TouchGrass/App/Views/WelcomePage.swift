@@ -125,7 +125,8 @@ struct PermissionsView: View {
                 icon: "hourglass",
                 title: "Screen Time",
                 text: "Lets TouchGrass put obstacles in front of the apps you pick. Your app list stays on your phone.",
-                granted: screenTime.isAuthorized
+                granted: screenTime.isAuthorized,
+                loading: screenTime.isRequestingAuthorization
             ) {
                 Task { await screenTime.requestAuthorization() }
             }
@@ -180,7 +181,8 @@ struct PermissionsView: View {
     }
 
     private func permissionCard(icon: String, title: String, text: String,
-                                granted: Bool, action: @escaping () -> Void) -> some View {
+                                granted: Bool, loading: Bool = false,
+                                action: @escaping () -> Void) -> some View {
         HStack(alignment: .top, spacing: 14) {
             Image(systemName: icon)
                 .font(.title2)
@@ -195,9 +197,17 @@ struct PermissionsView: View {
                         .font(.subheadline.bold())
                         .foregroundStyle(Color.tgForest)
                 } else {
-                    Button("Allow", action: action)
-                        .font(.subheadline.bold())
-                        .buttonStyle(.borderedProminent)
+                    Button(action: action) {
+                        Text("Allow")
+                            .opacity(loading ? 0 : 1)          // keeps the button the same size
+                            .overlay {
+                                if loading { ProgressView().tint(.white) }
+                            }
+                    }
+                    .font(.subheadline.bold())
+                    .buttonStyle(.borderedProminent)
+                    .allowsHitTesting(!loading)
+                    .accessibilityLabel(loading ? "Requesting permission" : "Allow")
                 }
             }
         }

@@ -48,9 +48,19 @@ struct RulesPage: View {
                     if !screenTime.isAuthorized {
                         Section {
                             Text("TouchGrass needs Screen Time access before rules can block anything.")
-                            Button("Allow Screen Time access") {
+                            Button {
                                 Task { await screenTime.requestAuthorization() }
+                            } label: {
+                                if screenTime.isRequestingAuthorization {
+                                    HStack(spacing: 8) {
+                                        ProgressView()
+                                        Text("Requesting…")
+                                    }
+                                } else {
+                                    Text("Allow Screen Time access")
+                                }
                             }
+                            .disabled(screenTime.isRequestingAuthorization)
                         }
                     }
 

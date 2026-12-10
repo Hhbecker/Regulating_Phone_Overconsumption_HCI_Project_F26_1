@@ -51,8 +51,25 @@ enum ObstacleKind: String, Codable, CaseIterable, Identifiable {
 }
 
 enum Trigger: Codable, Equatable {
-    case onOpen
-    case afterMinutes(Int)
+    case onOpen               // obstacle before the app opens
+    case afterMinutes(Int)    // obstacle after this many minutes of use
+    case both(Int)            // before opening, and again after this many minutes of use
+
+    /// True when the app should be shielded as soon as the rule's window starts.
+    var shieldsOnOpen: Bool {
+        switch self {
+        case .onOpen, .both: true
+        case .afterMinutes: false
+        }
+    }
+
+    /// Minutes of use before the obstacle (re)appears, if this trigger has a usage limit.
+    var usageMinutes: Int? {
+        switch self {
+        case .onOpen: nil
+        case .afterMinutes(let m), .both(let m): m
+        }
+    }
 }
 
 enum StepGoal {

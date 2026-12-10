@@ -7,10 +7,11 @@ struct UnlockFlowView: View {
     @EnvironmentObject private var screenTime: ScreenTimeManager
     @ObservedObject private var router = Router.shared
     @State private var step = 0
+    @State private var celebrating = false   // obstacle's "Correct!" screen is showing
 
     var body: some View {
         ZStack {
-            Color.tgMint.ignoresSafeArea()
+            (celebrating ? Color.tgForest : Color.tgMint).ignoresSafeArea()
             if step < rule.obstacles.count {
                 VStack(spacing: 0) {
                     HStack {
@@ -25,12 +26,20 @@ struct UnlockFlowView: View {
                     }
                     .padding(.horizontal, 24)
                     .padding(.top, 20)
+                    .opacity(celebrating ? 0 : 1)
+                    .allowsHitTesting(!celebrating)
                     ObstacleView(
                         kind: rule.obstacles[step],
                         stepGoal: rule.effectiveStepGoal,
-                        timerSeconds: rule.effectiveTimerSeconds
+                        timerSeconds: rule.effectiveTimerSeconds,
+                        onCelebrate: {
+                            withAnimation(.easeOut(duration: 0.3)) { celebrating = true }
+                        }
                     ) {
-                        withAnimation { step += 1 }
+                        withAnimation {
+                            celebrating = false
+                            step += 1
+                        }
                     }
                     .id(step)    // fresh state for each obstacle
                 }

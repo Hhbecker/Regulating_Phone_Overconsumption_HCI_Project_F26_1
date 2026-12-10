@@ -5,23 +5,30 @@ import UserNotifications
 
 struct WelcomePage: View {
     @AppStorage("didOnboard") private var didOnboard = false
-    @State private var path: [Step] = []
+    @State private var step: Step = .welcome
 
-    enum Step: Hashable { case obstacles, permissions }
+    enum Step: Hashable { case welcome, obstacles, permissions }
 
     var body: some View {
-        NavigationStack(path: $path) {
-            WelcomeView { path.append(.obstacles) }
-                .navigationDestination(for: Step.self) { step in
-                    switch step {
-                    case .obstacles: ObstacleMenuView { path.append(.permissions) }
-                    case .permissions: PermissionsView { withAnimation(.easeInOut(duration: 0.35)) { didOnboard = true } }
-                    }
-                }
+        // Paged TabView so the user can swipe left/right between onboarding pages;
+        // the buttons on each page still advance programmatically.
+        TabView(selection: $step) {
+            WelcomeView { go(to: .obstacles) }
+                .tag(Step.welcome)
+            ObstacleMenuView { go(to: .permissions) }
+                .tag(Step.obstacles)
+            PermissionsView { withAnimation(.easeInOut(duration: 0.35)) { didOnboard = true } }
+                .tag(Step.permissions)
         }
+        .tabViewStyle(.page(indexDisplayMode: .never))
+        .background(Color.tgMint.ignoresSafeArea())
         .onChange(of: didOnboard) { _, done in
-            if !done { path = [] }   // replaying onboarding starts back at the welcome screen
+            if !done { step = .welcome }   // replaying onboarding starts back at the welcome screen
         }
+    }
+
+    private func go(to next: Step) {
+        withAnimation(.easeInOut(duration: 0.3)) { step = next }
     }
 }
 
@@ -78,6 +85,8 @@ struct WelcomeView: View {
 
 struct PermissionsView: View {
     @EnvironmentObject private var screenTime: ScreenTimeManager
+    @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.openURL) private var openURL
     var onDone: () -> Void
     @State private var notificationsAllowed = false
 
@@ -102,11 +111,7 @@ struct PermissionsView: View {
                 text: "When you tap a blocked app's shield, a notification brings you here to face your obstacle.",
                 granted: notificationsAllowed
             ) {
-                Task {
-                    let ok = try? await UNUserNotificationCenter.current()
-                        .requestAuthorization(options: [.alert, .sound])
-                    notificationsAllowed = ok ?? false
-                }
+                Task { await requestNotifications() }
             }
 
             Spacer()
@@ -115,10 +120,34 @@ struct PermissionsView: View {
         }
         .padding(24)
         .background(Color.tgMint.ignoresSafeArea())
-        .task {
-            let settings = await UNUserNotificationCenter.current().notificationSettings()
-            notificationsAllowed = settings.authorizationStatus == .authorized
+        .task { await refreshNotificationStatus() }
+        .onChange(of: scenePhase) { _, phase in
+            // Pick up changes made in the Settings app.
+            if phase == .active { Task { await refreshNotificationStatus() } }
         }
+    }
+
+    /// iOS only shows the system prompt once. If the user already denied it,
+    /// `requestAuthorization` returns silently, so send them to Settings instead.
+    private func requestNotifications() async {
+        let center = UNUserNotificationCenter.current()
+        let status = await center.notificationSettings().authorizationStatus
+        switch status {
+        case .notDetermined:
+            let ok = (try? await center.requestAuthorization(options: [.alert, .sound])) ?? false
+            notificationsAllowed = ok
+        case .denied:
+            if let url = URL(string: UIApplication.openNotificationSettingsURLString) {
+                openURL(url)
+            }
+        default:
+            notificationsAllowed = true
+        }
+    }
+
+    private func refreshNotificationStatus() async {
+        let status = await UNUserNotificationCenter.current().notificationSettings().authorizationStatus
+        notificationsAllowed = [.authorized, .provisional, .ephemeral].contains(status)
     }
 
     private func permissionCard(icon: String, title: String, text: String,

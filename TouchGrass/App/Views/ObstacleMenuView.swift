@@ -35,7 +35,7 @@ struct ObstacleMenuView: View {
         }
         .background(Color.tgMint.ignoresSafeArea())
         .sheet(item: $trying) { kind in
-            ObstacleView(kind: kind) { trying = nil }
+            ObstacleView(kind: kind, isTrial: true) { trying = nil }
         }
     }
 }

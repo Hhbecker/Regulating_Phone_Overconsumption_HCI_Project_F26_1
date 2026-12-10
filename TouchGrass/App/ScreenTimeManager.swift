@@ -34,7 +34,7 @@ final class ScreenTimeManager: ObservableObject {
         guard rule.isEnabled, isAuthorized else { return }
 
         var events: [DeviceActivityEvent.Name: DeviceActivityEvent] = [:]
-        if case .afterMinutes(let minutes) = rule.trigger {
+        if let minutes = rule.trigger.usageMinutes {
             events[.timeLimit] = DeviceActivityEvent(
                 applications: rule.selection.applicationTokens,
                 categories: rule.selection.categoryTokens,
@@ -50,7 +50,7 @@ final class ScreenTimeManager: ObservableObject {
         }
 
         // If we're already inside the window, shield right away rather than waiting.
-        if case .onOpen = rule.trigger, rule.isActive() {
+        if rule.trigger.shieldsOnOpen, rule.isActive() {
             Shield.apply(rule)
         }
     }

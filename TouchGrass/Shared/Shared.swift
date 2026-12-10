@@ -45,7 +45,7 @@ enum Shield {
         let s = rule.selection
         store.shield.applications = s.applicationTokens.isEmpty ? nil : s.applicationTokens
         store.shield.applicationCategories = s.categoryTokens.isEmpty ? nil : .specific(s.categoryTokens)
-        store.shield.webDomains = s.webDomainTokens.isEmpty ? nil : s.webDomainTokens
+        // Websites are deliberately ignored.
     }
 
     static func lift(_ ruleID: UUID) {

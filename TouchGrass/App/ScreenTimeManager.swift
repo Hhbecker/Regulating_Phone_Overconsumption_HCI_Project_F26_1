@@ -38,7 +38,7 @@ final class ScreenTimeManager: ObservableObject {
             events[.timeLimit] = DeviceActivityEvent(
                 applications: rule.selection.applicationTokens,
                 categories: rule.selection.categoryTokens,
-                webDomains: rule.selection.webDomainTokens,
+                webDomains: [],          // websites are deliberately ignored
                 threshold: DateComponents(minute: minutes)
             )
         }

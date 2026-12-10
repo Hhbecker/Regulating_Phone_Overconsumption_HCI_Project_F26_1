@@ -83,8 +83,9 @@ struct RuleEditorView: View {
                             .textFieldStyle(.roundedBorder)
                         warning(nameWarning)
                     }
-
-                    card("1 · Apps", subtitle: "Choose the apps, categories or websites this rule covers.") {
+                    
+                    card("1 · Apps", subtitle: "Choose the apps or categories this rule covers. Websites are not included") {
+                        if rule.appCount > 0 { SelectedAppsList(selection: rule.selection) }
                         Button {
                             showPicker = true
                         } label: {
@@ -224,8 +225,9 @@ struct RuleEditorView: View {
                     .padding(.bottom, 8)
                     .background(Color.tgMint)
             }
-            .familyActivityPicker(isPresented: $showPicker, selection: $rule.selection)
-            .sheet(isPresented: $showObstacleMenu) {
+            .sheet(isPresented: $showPicker) {
+                AppPickerScreen(selection: $rule.selection)
+            }            .sheet(isPresented: $showObstacleMenu) {
                 // Same "try it out" menu as onboarding, so the rule in progress isn't lost.
                 NavigationStack {
                     ObstacleMenuView()

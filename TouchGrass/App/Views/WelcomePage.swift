@@ -10,17 +10,24 @@ struct WelcomePage: View {
     enum Step: Hashable { case welcome, obstacles, permissions }
 
     var body: some View {
-        // Paged TabView so the user can swipe left/right between onboarding pages;
-        // the buttons on each page still advance programmatically.
-        TabView(selection: $step) {
-            WelcomeView { go(to: .obstacles) }
-                .tag(Step.welcome)
-            ObstacleMenuView { go(to: .permissions) }
-                .tag(Step.obstacles)
-            PermissionsView { withAnimation(.easeInOut(duration: 0.35)) { didOnboard = true } }
-                .tag(Step.permissions)
+        GeometryReader { geo in
+            let bottomInset = geo.safeAreaInsets.bottom
+
+            // Paged TabView so the user can swipe left/right between onboarding pages;
+            // the buttons on each page still advance programmatically.
+            TabView(selection: $step) {
+                WelcomeView(bottomInset: bottomInset) { go(to: .obstacles) }
+                    .tag(Step.welcome)
+                ObstacleMenuView { go(to: .permissions) }
+                    .padding(.bottom, bottomInset)
+                    .tag(Step.obstacles)
+                PermissionsView { withAnimation(.easeInOut(duration: 0.35)) { didOnboard = true } }
+                    .padding(.bottom, bottomInset)
+                    .tag(Step.permissions)
+            }
+            .tabViewStyle(.page(indexDisplayMode: .never))
+            .ignoresSafeArea(edges: .bottom)
         }
-        .tabViewStyle(.page(indexDisplayMode: .never))
         .background(Color.tgMint.ignoresSafeArea())
         .onChange(of: didOnboard) { _, done in
             if !done { step = .welcome }   // replaying onboarding starts back at the welcome screen
@@ -35,6 +42,7 @@ struct WelcomePage: View {
 import SwiftUI
 
 struct WelcomeView: View {
+    var bottomInset: CGFloat = 0
     var onContinue: () -> Void
     
     var body: some View {
@@ -72,7 +80,7 @@ struct WelcomeView: View {
                     Button("Get started", action: onContinue)
                         .buttonStyle(TGPrimaryButtonStyle())
                 }
-                .padding(.bottom, 168)   // keeps the buttons above the grass
+                .padding(.bottom, 168 + bottomInset)   // keeps the buttons above the grass
             }
             .padding(.horizontal, 28)
             .padding(.top, 40)
@@ -86,9 +94,26 @@ struct WelcomeView: View {
 struct PermissionsView: View {
     @EnvironmentObject private var screenTime: ScreenTimeManager
     @Environment(\.scenePhase) private var scenePhase
-    @Environment(\.openURL) private var openURL
     var onDone: () -> Void
     @State private var notificationsAllowed = false
+    @State private var showPermissionAlert = false
+
+    private var screenTimeOK: Bool {
+        #if targetEnvironment(simulator)
+        return true                    // Screen Time can't be granted in the simulator
+        #else
+        return screenTime.isAuthorized
+        #endif
+    }
+
+    private var allGranted: Bool { screenTimeOK && notificationsAllowed }
+
+    private var missingMessage: String {
+        var missing: [String] = []
+        if !screenTimeOK { missing.append("Screen Time") }
+        if !notificationsAllowed { missing.append("Notifications") }
+        return "TouchGrass needs \(missing.joined(separator: " and ")) permission to work. Allow \(missing.count == 1 ? "it" : "them") to continue."
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
@@ -111,43 +136,47 @@ struct PermissionsView: View {
                 text: "When you tap a blocked app's shield, a notification brings you here to face your obstacle.",
                 granted: notificationsAllowed
             ) {
-                Task { await requestNotifications() }
+                Task {
+                    let ok = try? await UNUserNotificationCenter.current()
+                        .requestAuthorization(options: [.alert, .sound])
+                    notificationsAllowed = ok ?? false
+                }
             }
 
             Spacer()
-            Button("Continue", action: onDone)
-                .buttonStyle(TGPrimaryButtonStyle())
+
+            Button("Continue") {
+                if allGranted {
+                    onDone()
+                } else {
+                    showPermissionAlert = true
+                }
+            }
+            .buttonStyle(TGPrimaryButtonStyle(dimmed: !allGranted))
+            .accessibilityHint(allGranted ? "" : "Allow both permissions first")
         }
         .padding(24)
         .background(Color.tgMint.ignoresSafeArea())
-        .task { await refreshNotificationStatus() }
+        .task { await refreshNotifications() }
         .onChange(of: scenePhase) { _, phase in
-            // Pick up changes made in the Settings app.
-            if phase == .active { Task { await refreshNotificationStatus() } }
+            // Pick up changes made in Settings when the user comes back.
+            if phase == .active { Task { await refreshNotifications() } }
         }
-    }
-
-    /// iOS only shows the system prompt once. If the user already denied it,
-    /// `requestAuthorization` returns silently, so send them to Settings instead.
-    private func requestNotifications() async {
-        let center = UNUserNotificationCenter.current()
-        let status = await center.notificationSettings().authorizationStatus
-        switch status {
-        case .notDetermined:
-            let ok = (try? await center.requestAuthorization(options: [.alert, .sound])) ?? false
-            notificationsAllowed = ok
-        case .denied:
-            if let url = URL(string: UIApplication.openNotificationSettingsURLString) {
-                openURL(url)
+        .alert("Permissions needed", isPresented: $showPermissionAlert) {
+            Button("Open Settings") {
+                if let url = URL(string: UIApplication.openSettingsURLString) {
+                    UIApplication.shared.open(url)
+                }
             }
-        default:
-            notificationsAllowed = true
+            Button("OK", role: .cancel) { }
+        } message: {
+            Text(missingMessage)
         }
     }
 
-    private func refreshNotificationStatus() async {
-        let status = await UNUserNotificationCenter.current().notificationSettings().authorizationStatus
-        notificationsAllowed = [.authorized, .provisional, .ephemeral].contains(status)
+    private func refreshNotifications() async {
+        let settings = await UNUserNotificationCenter.current().notificationSettings()
+        notificationsAllowed = settings.authorizationStatus == .authorized
     }
 
     private func permissionCard(icon: String, title: String, text: String,

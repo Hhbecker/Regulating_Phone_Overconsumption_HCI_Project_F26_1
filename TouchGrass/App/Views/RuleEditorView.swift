@@ -84,7 +84,7 @@ struct RuleEditorView: View {
                         warning(nameWarning)
                     }
                     
-                    card("1 · Apps", subtitle: "Choose the apps or categories this rule covers. Websites are not included") {
+                    card("1 · Apps", subtitle: "Choose the apps or categories this rule covers. Websites are not included, and TouchGrass can't block itself.") {
                         if rule.appCount > 0 { SelectedAppsList(selection: rule.selection) }
                         Button {
                             showPicker = true

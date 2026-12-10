@@ -18,15 +18,17 @@ extension Font {
 
 struct TGPrimaryButtonStyle: ButtonStyle {
     @Environment(\.isEnabled) private var isEnabled
+    var dimmed = false          // looks disabled but still responds to taps
 
     func makeBody(configuration: Configuration) -> some View {
+        let active = isEnabled && !dimmed
         configuration.label
             .font(.system(size: 18, weight: .bold, design: .rounded))
-            .foregroundStyle(isEnabled ? Color.white : Color.tgForest.opacity(0.6))
+            .foregroundStyle(active ? Color.white : Color.tgForest.opacity(0.6))
             .frame(maxWidth: .infinity, minHeight: 56)
             .background(
                 RoundedRectangle(cornerRadius: 18)
-                    .fill(isEnabled ? Color.tgForest : Color.tgForest.opacity(0.2))
+                    .fill(active ? Color.tgForest : Color.tgForest.opacity(0.2))
             )
             .opacity(configuration.isPressed ? 0.85 : 1)
     }

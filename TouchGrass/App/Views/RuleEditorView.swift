@@ -1,4 +1,4 @@
-//  RuleEditorView.swift — "New rule": obstacles, trigger, days and times, apps.
+//  RuleEditorView.swift — "New rule": apps, obstacles, days and times, trigger.
 
 import SwiftUI
 import FamilyControls
@@ -8,20 +8,22 @@ struct RuleEditorView: View {
     @Environment(\.dismiss) private var dismiss
 
     @State private var rule: Rule
-    @State private var usesDelay: Bool
+    // When the obstacle appears. Either or both can be on.
+    @State private var beforeOpening: Bool
+    @State private var whileUsing: Bool
     @State private var delayMinutes: Int
     @State private var showPicker = false
+    @State private var showObstacleMenu = false
+    @State private var obstacleChipWidth: CGFloat?   // width of the widest obstacle chip
     @State private var confirmingDelete = false
 
     init(rule: Rule) {
         _rule = State(initialValue: rule)
-        if case .afterMinutes(let m) = rule.trigger {
-            _usesDelay = State(initialValue: true)
-            _delayMinutes = State(initialValue: m)
-        } else {
-            _usesDelay = State(initialValue: false)
-            _delayMinutes = State(initialValue: 10)
-        }
+        // A brand-new rule has no obstacles yet; leave the trigger unselected too.
+        let isNew = rule.obstacles.isEmpty
+        _beforeOpening = State(initialValue: !isNew && rule.trigger.shieldsOnOpen)
+        _whileUsing = State(initialValue: !isNew && rule.trigger.usageMinutes != nil)
+        _delayMinutes = State(initialValue: rule.trigger.usageMinutes ?? 10)
     }
 
     // Mon → Sun, using Calendar weekday numbers (1 = Sunday).
@@ -57,8 +59,17 @@ struct RuleEditorView: View {
         #endif
     }
 
+    private var triggerWarning: String? {
+        !beforeOpening && !whileUsing ? "Choose when the obstacle should appear." : nil
+    }
+
+    private var daysWarning: String? {
+        rule.weekdays.isEmpty ? "Pick at least one day." : nil
+    }
+
     private var canSave: Bool {
         nameWarning == nil && obstaclesWarning == nil && appsWarning == nil
+            && daysWarning == nil && triggerWarning == nil
     }
 
     // MARK: - Body
@@ -73,19 +84,41 @@ struct RuleEditorView: View {
                         warning(nameWarning)
                     }
 
-                    card("1 · Obstacles", subtitle: "Pick one or more. They run in this order.") {
-                        LazyVGrid(columns: [GridItem(.adaptive(minimum: 110), alignment: .leading)],
+                    card("1 · Apps", subtitle: "Choose the apps, categories or websites this rule covers.") {
+                        Button {
+                            showPicker = true
+                        } label: {
+                            Label(rule.appCount == 0 ? "Choose apps" : "\(rule.appCount) selected · Change",
+                                  systemImage: "apps.iphone")
+                        }
+                        .buttonStyle(.bordered)
+                        warning(appsWarning)
+                    }
+
+                    card("2 · Obstacles", subtitle: "Pick one or more. They run in this order.") {
+                        LazyVGrid(columns: [GridItem(.adaptive(minimum: obstacleChipWidth ?? 110), alignment: .leading)],
                                   alignment: .leading, spacing: 10) {
                             ForEach(ObstacleKind.allCases) { kind in
                                 let position = rule.obstacles.firstIndex(of: kind)
                                 Chip(title: kind.shortTitle,
                                      selected: position != nil,
-                                     badge: position.map { $0 + 1 }) {
+                                     badge: position.map { $0 + 1 },
+                                     minWidth: obstacleChipWidth) {
                                     toggle(kind)
+                                }
+                                // Track the widest chip so every chip can match it.
+                                .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width in
+                                    obstacleChipWidth = max(obstacleChipWidth ?? 0, width)
                                 }
                             }
                         }
                         warning(obstaclesWarning)
+                        Button {
+                            showObstacleMenu = true
+                        } label: {
+                            Label("View obstacles", systemImage: "eye")
+                        }
+                        .buttonStyle(.bordered)
                     }
 
                     if rule.obstacles.contains(.timer) {
@@ -126,16 +159,6 @@ struct RuleEditorView: View {
                         }
                     }
 
-                    card("2 · When it kicks in") {
-                        HStack(spacing: 10) {
-                            Chip(title: "As soon as the app opens", selected: !usesDelay) { usesDelay = false }
-                            Chip(title: "After a set time", selected: usesDelay) { usesDelay = true }
-                        }
-                        if usesDelay {
-                            Stepper("After \(delayMinutes) minutes", value: $delayMinutes, in: 1...120)
-                        }
-                    }
-
                     card("3 · Days and times") {
                         HStack(spacing: 6) {
                             ForEach(0..<7, id: \.self) { i in
@@ -147,6 +170,7 @@ struct RuleEditorView: View {
                             preset("School nights", [1, 2, 3, 4, 5])
                             preset("Weekends", [7, 1])
                         }
+                        warning(daysWarning)
                         Toggle("All day", isOn: $rule.allDay)
                             .font(.headline)
                         if !rule.allDay {
@@ -158,19 +182,16 @@ struct RuleEditorView: View {
                         }
                     }
 
-                    card("4 · Apps", subtitle: "Choose the apps, categories or websites this rule covers.") {
-                        Button {
-                            showPicker = true
-                        } label: {
-                            Label(rule.appCount == 0 ? "Choose apps" : "\(rule.appCount) selected · Change",
-                                  systemImage: "apps.iphone")
+                    card("4 · When it kicks in", subtitle: triggerSubtitle) {
+                        HStack(spacing: 10) {
+                            Chip(title: "Before opening", selected: beforeOpening) { beforeOpening.toggle() }
+                            Chip(title: "While using", selected: whileUsing) { whileUsing.toggle() }
                         }
-                        .buttonStyle(.bordered)
-                        warning(appsWarning)
-                    }
-
-                    card("5 · Unlock for", subtitle: "How long an app stays open after you clear the obstacles.") {
-                        Stepper("\(rule.unlockMinutes) minutes", value: $rule.unlockMinutes, in: 15...120, step: 5)
+                        .padding(.top, 8)   // breathing room below the description
+                        if whileUsing {
+                            Stepper("After \(delayMinutes) min of use", value: $delayMinutes, in: 1...120)
+                        }
+                        warning(triggerWarning)
                     }
 
                     if isExisting {
@@ -204,23 +225,44 @@ struct RuleEditorView: View {
                     .background(Color.tgMint)
             }
             .familyActivityPicker(isPresented: $showPicker, selection: $rule.selection)
-            .confirmationDialog(
-                "Delete “\(trimmedName)”?",
-                isPresented: $confirmingDelete,
-                titleVisibility: .visible
+            .sheet(isPresented: $showObstacleMenu) {
+                // Same "try it out" menu as onboarding, so the rule in progress isn't lost.
+                NavigationStack {
+                    ObstacleMenuView()
+                        .toolbar {
+                            ToolbarItem(placement: .confirmationAction) {
+                                Button("Done") { showObstacleMenu = false }
+                            }
+                        }
+                }
+                .edgeSwipeBack { showObstacleMenu = false }
+            }
+            .alert(
+                "Are you sure you want to delete “\(trimmedName)”?",
+                isPresented: $confirmingDelete
             ) {
-                Button("Delete rule", role: .destructive) {
+                Button("Cancel", role: .cancel) { }
+                Button("Delete", role: .destructive) {
                     store.delete(rule)
                     dismiss()
                 }
-                Button("Cancel", role: .cancel) { }
             } message: {
-                Text("This removes the rule and stops its obstacles from appearing. This can’t be undone.")
+                Text("This removes the rule and stops its obstacles from appearing.")
             }
         }
+        .edgeSwipeBack { dismiss() }   // same as Cancel
     }
 
     // MARK: - Pieces
+
+    private var triggerSubtitle: String {
+        switch (beforeOpening, whileUsing) {
+        case (true, true):  "The obstacle appears when you open the app, and again after a while."
+        case (false, true): "The obstacle appears after you’ve used the app for a while."
+        case (true, false): "The obstacle appears as soon as you open the app."
+        case (false, false): "Pick one or both."
+        }
+    }
 
     private var stepGoalBinding: Binding<Int> {
         Binding(
@@ -306,7 +348,11 @@ struct RuleEditorView: View {
 
     private func save() {
         rule.name = trimmedName
-        rule.trigger = usesDelay ? .afterMinutes(delayMinutes) : .onOpen
+        switch (beforeOpening, whileUsing) {
+        case (true, true):  rule.trigger = .both(delayMinutes)
+        case (false, true): rule.trigger = .afterMinutes(delayMinutes)
+        default:            rule.trigger = .onOpen
+        }
         store.save(rule)
         dismiss()
     }

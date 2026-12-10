@@ -33,6 +33,11 @@ struct SlidingPuzzleObstacle: View {
                     .background(Color.tgCard, in: RoundedRectangle(cornerRadius: 16))
             }
             .buttonStyle(.plain)
+            // Swipe a tile toward the empty space to slide it there.
+            .highPriorityGesture(
+                DragGesture(minimumDistance: 12)
+                    .onEnded { swipe(value, translation: $0.translation) }
+            )
         }
     }
 
@@ -40,6 +45,22 @@ struct SlidingPuzzleObstacle: View {
         guard let i = tiles.firstIndex(of: value),
               let blank = tiles.firstIndex(of: 0),
               Self.neighbors(of: blank).contains(i) else { return }
+        move(from: i, to: blank)
+    }
+
+    /// Moves the tile only if the swipe points at the empty space next to it.
+    private func swipe(_ value: Int, translation: CGSize) {
+        guard let i = tiles.firstIndex(of: value),
+              let blank = tiles.firstIndex(of: 0),
+              Self.neighbors(of: blank).contains(i) else { return }
+        let horizontal = abs(translation.width) > abs(translation.height)
+        let step = horizontal ? (translation.width > 0 ? 1 : -1)
+                              : (translation.height > 0 ? 3 : -3)
+        guard i + step == blank else { return }
+        move(from: i, to: blank)
+    }
+
+    private func move(from i: Int, to blank: Int) {
         withAnimation(.snappy) { tiles.swapAt(i, blank) }
         if tiles == Self.solved {
             Task {

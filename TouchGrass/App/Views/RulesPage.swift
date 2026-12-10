@@ -72,13 +72,26 @@ struct RulesPage: View {
             .background(Color.tgMint.ignoresSafeArea())
             .navigationTitle("Your Rules")
             .toolbar {
-                Button {
-                    var newRule = Rule()
-                    newRule.name = store.uniqueDefaultName()
-                    editing = newRule
-                } label: {
-                    Image(systemName: "plus")
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button {
+                        var newRule = Rule()
+                        newRule.name = store.uniqueDefaultName()
+                        // Start blank so the user makes every choice themselves.
+                        newRule.obstacles = []
+                        newRule.weekdays = []
+                        editing = newRule
+                    } label: {
+                        Image(systemName: "plus")
+                            .font(.system(size: 24, weight: .medium))
+                            .foregroundStyle(Color.tgMint)
+                            .frame(width: 50, height: 50)
+                            .background(Circle().fill(Color.tgForest))
+                            .overlay(Circle().stroke(Color.tgMint.opacity(0.25), lineWidth: 1))
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel("Add rule")
                 }
+                .sharedBackgroundVisibility(.hidden)   // drop the toolbar's glass capsule behind the circle
             }
             .sheet(item: $editing) { rule in
                 RuleEditorView(rule: rule)
@@ -94,21 +107,20 @@ struct RulesPage: View {
                 }
             }
             .animation(.easeInOut(duration: 0.25), value: store.lastDeleted?.rule.id)
-            .confirmationDialog(
-                "Delete “\(ruleToDelete?.name ?? "")”?",
+            .alert(
+                "Are you sure you want to delete “\(ruleToDelete?.name ?? "")”?",
                 isPresented: Binding(
                     get: { ruleToDelete != nil },
                     set: { if !$0 { ruleToDelete = nil } }
-                ),
-                titleVisibility: .visible
+                )
             ) {
-                Button("Delete rule", role: .destructive) {
+                Button("Cancel", role: .cancel) { ruleToDelete = nil }
+                Button("Delete", role: .destructive) {
                     if let rule = ruleToDelete { store.delete(rule) }
                     ruleToDelete = nil
                 }
-                Button("Cancel", role: .cancel) { ruleToDelete = nil }
             } message: {
-                Text("This removes the rule and stops its obstacles from appearing. This can’t be undone.")
+                Text("This removes the rule and stops its obstacles from appearing.")
             }
         }
     }
@@ -121,6 +133,7 @@ struct RuleRow: View {
         switch rule.trigger {
         case .onOpen: "As soon as the app opens"
         case .afterMinutes(let m): "After \(m) min in the app"
+        case .both(let m): "On open and after \(m) min in the app"
         }
     }
 

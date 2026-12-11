@@ -71,9 +71,12 @@ struct ObstacleView: View {
                     .fixedSize(horizontal: false, vertical: true)
             }
             Spacer(minLength: 0)
-            Button("Close", action: onComplete)
-                .font(.body.bold())
-                .foregroundStyle(Color.tgForest)
+            VStack(spacing: 4) {
+                Button("Close", action: onComplete)
+                    .font(.body.bold())
+                    .foregroundStyle(Color.tgForest)
+                HelpButton()
+            }
         }
         .padding(16)
         .background(Color.tgCard, in: RoundedRectangle(cornerRadius: 16))

@@ -25,7 +25,7 @@ struct RulesPage: View {
                     }
                 }
 
-                Section("Your rules") {
+                Section {
                     if store.rules.isEmpty {
                         Text("No rules yet. Tap + to put an obstacle in front of an app.")
                             .foregroundStyle(Color.tgMuted)
@@ -54,6 +54,12 @@ struct RulesPage: View {
                                 .tint(.red)
                             }
                     }
+                } header: {
+                    // Only label the section when the Screen Time card sits above it;
+                    // otherwise it would just repeat the navigation title.
+                    if !screenTime.isAuthorized {
+                        Text("Your rules")
+                    }
                 }
 
                 Section {
@@ -72,6 +78,10 @@ struct RulesPage: View {
             .background(Color.tgMint.ignoresSafeArea())
             .navigationTitle("Your Rules")
             .toolbar {
+                // Kept on the leading side so it isn't mistaken for the + button.
+                ToolbarItem(placement: .topBarLeading) {
+                    HelpButton()
+                }
                 ToolbarItem(placement: .topBarTrailing) {
                     Button {
                         var newRule = Rule()

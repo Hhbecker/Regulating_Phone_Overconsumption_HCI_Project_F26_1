@@ -23,6 +23,7 @@ struct UnlockFlowView: View {
                         Text("Obstacle \(step + 1) of \(rule.obstacles.count)")
                             .font(.subheadline.bold())
                             .foregroundStyle(Color.tgMuted)
+                        HelpButton()
                     }
                     .padding(.horizontal, 24)
                     .padding(.top, 20)

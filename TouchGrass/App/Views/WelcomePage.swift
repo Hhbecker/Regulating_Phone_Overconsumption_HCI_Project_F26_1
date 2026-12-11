@@ -57,8 +57,12 @@ struct WelcomeView: View {
 
             VStack(alignment: .leading, spacing: 28) {
                 VStack(alignment: .leading, spacing: 16) {
-                    Text("TouchGrass")
-                        .font(.system(size: 46, weight: .bold))   // Outfit in the prototype
+                    HStack {
+                        Text("TouchGrass")
+                            .font(.system(size: 46, weight: .bold))   // Outfit in the prototype
+                        Spacer()
+                        HelpButton()
+                    }
                     Text("Welcome to TouchGrass! Look through our menu of digital obstacles, then choose which social media apps to apply them to.")
                         .font(.system(size: 21, weight: .medium))
                         .fixedSize(horizontal: false, vertical: true)
@@ -92,9 +96,13 @@ struct PermissionsView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
-            Text("Two quick permissions")
-                .font(.tgTitle)
-                .foregroundStyle(Color.tgInk)
+            HStack {
+                Text("Two quick permissions")
+                    .font(.tgTitle)
+                    .foregroundStyle(Color.tgInk)
+                Spacer()
+                HelpButton()
+            }
 
             permissionCard(
                 icon: "hourglass",

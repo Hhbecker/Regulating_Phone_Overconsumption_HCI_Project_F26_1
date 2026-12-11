@@ -26,7 +26,6 @@ TouchGrass is an iOS app that puts a **digital obstacle** in front of the apps y
 | Step goal | Walk a set number of steps today |
 | Grayscale | The app opens in black and white |
 
-Finishing the obstacles unlocks the app for 15 minutes.
 
 **Main features**
 

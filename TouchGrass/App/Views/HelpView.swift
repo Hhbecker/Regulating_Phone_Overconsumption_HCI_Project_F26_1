@@ -90,7 +90,7 @@ struct HelpView: View {
                     section("When you open a blocked app", icon: "lock", points: [
                         "You’ll see a TouchGrass screen instead of the app.",
                         "Tap the notification that appears to open your obstacle.",
-                        "Finish the obstacle and the app unlocks for 15 minutes.",
+                        "Finish the obstacle and the app unlocks.",
                         "Tap **Not now** if you change your mind."
                     ])
 

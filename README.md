@@ -59,10 +59,6 @@ TouchGrass uses Apple's Screen Time APIs. Rules are stored in a shared App Group
 - CoreMotion: step counting for the Step goal obstacle
 - UserNotifications: the "your obstacle is ready" notification
 
-**Swift packages** (Xcode downloads these automatically)
-
-- [WrappingStack](https://github.com/diniska/swiftui-wrapping-stack) 1.1.0 or later: wrapping layout for chips
-
 **Capabilities / entitlements** (already set up in the project)
 
 - Family Controls: `com.apple.developer.family-controls`

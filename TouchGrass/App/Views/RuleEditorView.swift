@@ -177,6 +177,9 @@ struct RuleEditorView: View {
                         if !rule.allDay {
                             HStack {
                                 DatePicker("From", selection: time(\.start), displayedComponents: .hourAndMinute)
+                                Text("to")
+                                    .bold()
+                                    .foregroundStyle(Color.tgMuted)
                                 DatePicker("To", selection: time(\.end), displayedComponents: .hourAndMinute)
                             }
                             .labelsHidden()
@@ -215,6 +218,9 @@ struct RuleEditorView: View {
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Cancel") { dismiss() }
+                }
+                ToolbarItem(placement: .topBarTrailing) {
+                    HelpButton()
                 }
             }
             .safeAreaInset(edge: .bottom) {

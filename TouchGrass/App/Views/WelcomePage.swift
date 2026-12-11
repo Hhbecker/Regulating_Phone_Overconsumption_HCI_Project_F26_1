@@ -198,11 +198,11 @@ struct PermissionsView: View {
                 .background(Color.tgChip, in: RoundedRectangle(cornerRadius: 14))
                 .foregroundStyle(Color.tgForest)
             VStack(alignment: .leading, spacing: 6) {
-                Text(title).font(.headline).foregroundStyle(Color.tgInk)
-                Text(text).font(.subheadline).foregroundStyle(Color.tgMuted)
+                Text(title).font(.title3.bold()).foregroundStyle(Color.tgInk)
+                Text(text).font(.body).foregroundStyle(Color.tgMuted)
                 if granted {
                     Label("Allowed", systemImage: "checkmark.circle.fill")
-                        .font(.subheadline.bold())
+                        .font(.body.bold())
                         .foregroundStyle(Color.tgForest)
                 } else {
                     Button(action: action) {
@@ -212,7 +212,7 @@ struct PermissionsView: View {
                                 if loading { ProgressView().tint(.white) }
                             }
                     }
-                    .font(.subheadline.bold())
+                    .font(.body.bold())
                     .buttonStyle(.borderedProminent)
                     .allowsHitTesting(!loading)
                     .accessibilityLabel(loading ? "Requesting permission" : "Allow")

@@ -10,7 +10,8 @@ import Combine
 @MainActor
 final class ScreenTimeManager: ObservableObject {
     static let shared = ScreenTimeManager()
-
+    
+    @Published private(set) var isRequestingAuthorization = false
     @Published private(set) var isAuthorized = AuthorizationCenter.shared.authorizationStatus == .approved
     private let center = DeviceActivityCenter()
 
@@ -19,6 +20,10 @@ final class ScreenTimeManager: ObservableObject {
     }
 
     func requestAuthorization() async {
+        guard !isRequestingAuthorization else { return }   // ignore double taps
+        isRequestingAuthorization = true
+        defer { isRequestingAuthorization = false }
+
         do {
             try await AuthorizationCenter.shared.requestAuthorization(for: .individual)
         } catch {
@@ -38,7 +43,7 @@ final class ScreenTimeManager: ObservableObject {
             events[.timeLimit] = DeviceActivityEvent(
                 applications: rule.selection.applicationTokens,
                 categories: rule.selection.categoryTokens,
-                webDomains: rule.selection.webDomainTokens,
+                webDomains: [],          // websites are deliberately ignored
                 threshold: DateComponents(minute: minutes)
             )
         }

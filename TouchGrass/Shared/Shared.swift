@@ -9,7 +9,7 @@ import DeviceActivity
 enum Shared {
     /// Change this to the App Group you create in Signing & Capabilities.
     /// It must be identical in the app and every extension.
-    static let appGroupID = "group.com.yourname.touchgrass"
+    static let appGroupID = "group.com.hbecker.TouchGrass"
 
     static var defaults: UserDefaults {
         UserDefaults(suiteName: appGroupID) ?? .standard
@@ -45,7 +45,7 @@ enum Shield {
         let s = rule.selection
         store.shield.applications = s.applicationTokens.isEmpty ? nil : s.applicationTokens
         store.shield.applicationCategories = s.categoryTokens.isEmpty ? nil : .specific(s.categoryTokens)
-        store.shield.webDomains = s.webDomainTokens.isEmpty ? nil : s.webDomainTokens
+        // Websites are deliberately ignored.
     }
 
     static func lift(_ ruleID: UUID) {

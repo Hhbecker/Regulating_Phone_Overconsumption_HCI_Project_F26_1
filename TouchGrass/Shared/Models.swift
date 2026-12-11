@@ -114,7 +114,7 @@ struct Rule: Codable, Identifiable, Equatable {
     var isEnabled = true
 
     var appCount: Int {
-        selection.applicationTokens.count + selection.categoryTokens.count + selection.webDomainTokens.count
+        selection.applicationTokens.count + selection.categoryTokens.count
     }
 
     func appliesToday(_ date: Date = .now) -> Bool {

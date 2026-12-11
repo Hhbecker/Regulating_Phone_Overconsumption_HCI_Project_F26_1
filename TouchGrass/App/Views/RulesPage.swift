@@ -15,64 +15,14 @@ struct RulesPage: View {
 
     var body: some View {
         NavigationStack {
-            List {
-                if !screenTime.isAuthorized {
-                    Section {
-                        Text("TouchGrass needs Screen Time access before rules can block anything.")
-                        Button("Allow Screen Time access") {
-                            Task { await screenTime.requestAuthorization() }
-                        }
-                    }
-                }
-
-                Section("Your rules") {
-                    if store.rules.isEmpty {
-                        Text("No rules yet. Tap + to put an obstacle in front of an app.")
-                            .foregroundStyle(Color.tgMuted)
-                    }
-                    ForEach(store.rules) { rule in
-                        Button { editing = rule } label: { RuleRow(rule: rule) }
-                            .buttonStyle(.plain)
-                            .contextMenu {
-                                Button {
-                                    editing = rule
-                                } label: {
-                                    Label("Edit", systemImage: "pencil")
-                                }
-                                Button(role: .destructive) {
-                                    ruleToDelete = rule
-                                } label: {
-                                    Label("Delete", systemImage: "trash")
-                                }
-                            }
-                            .swipeActions(edge: .trailing, allowsFullSwipe: false) {
-                                Button {
-                                    ruleToDelete = rule
-                                } label: {
-                                    Label("Delete", systemImage: "trash")
-                                }
-                                .tint(.red)
-                            }
-                    }
-                }
-
-                Section {
-                    NavigationLink("Try the obstacles") { ObstacleMenuView() }
-                }
-
-                #if DEBUG
-                Section("Debug") {
-                    Button("Replay onboarding") {
-                        withAnimation(.easeInOut(duration: 0.35)) { didOnboard = false }
-                    }
-                }
-                #endif
-            }
-            .scrollContentBackground(.hidden)
-            .background(Color.tgMint.ignoresSafeArea())
-            .navigationTitle("Your Rules")
-            .toolbar {
-                ToolbarItem(placement: .topBarTrailing) {
+            VStack(spacing: 0) {
+                // Title row: the + button sits in line with the title.
+                HStack {
+                    Text("Your Rules")
+                        .font(.tgTitle)
+                        .foregroundStyle(Color.tgInk)
+                        .accessibilityAddTraits(.isHeader)
+                    Spacer()
                     Button {
                         var newRule = Rule()
                         newRule.name = store.uniqueDefaultName()
@@ -91,37 +41,105 @@ struct RulesPage: View {
                     .buttonStyle(.plain)
                     .accessibilityLabel("Add rule")
                 }
-                .sharedBackgroundVisibility(.hidden)   // drop the toolbar's glass capsule behind the circle
-            }
-            .sheet(item: $editing) { rule in
-                RuleEditorView(rule: rule)
-            }
-            .overlay(alignment: .bottom) {
-                if let deleted = store.lastDeleted {
-                    UndoBanner(ruleName: deleted.rule.name) {
-                        withAnimation { store.undoDelete() }
+                .padding(.horizontal, 20)
+                .padding(.top, 8)
+
+                List {
+                    if !screenTime.isAuthorized {
+                        Section {
+                            Text("TouchGrass needs Screen Time access before rules can block anything.")
+                            Button {
+                                Task { await screenTime.requestAuthorization() }
+                            } label: {
+                                if screenTime.isRequestingAuthorization {
+                                    HStack(spacing: 8) {
+                                        ProgressView()
+                                        Text("Requesting…")
+                                    }
+                                } else {
+                                    Text("Allow Screen Time access")
+                                }
+                            }
+                            .disabled(screenTime.isRequestingAuthorization)
+                        }
                     }
-                    .padding(.horizontal, 16)
-                    .padding(.bottom, 12)
-                    .transition(.move(edge: .bottom).combined(with: .opacity))
+
+                    Section("Your rules") {
+                        if store.rules.isEmpty {
+                            Text("No rules yet. Tap + to put an obstacle in front of an app.")
+                                .foregroundStyle(Color.tgMuted)
+                        }
+                        ForEach(store.rules) { rule in
+                            Button { editing = rule } label: { RuleRow(rule: rule) }
+                                .buttonStyle(.plain)
+                                .contextMenu {
+                                    Button {
+                                        editing = rule
+                                    } label: {
+                                        Label("Edit", systemImage: "pencil")
+                                    }
+                                    Button(role: .destructive) {
+                                        ruleToDelete = rule
+                                    } label: {
+                                        Label("Delete", systemImage: "trash")
+                                    }
+                                }
+                                .swipeActions(edge: .trailing, allowsFullSwipe: false) {
+                                    Button {
+                                        ruleToDelete = rule
+                                    } label: {
+                                        Label("Delete", systemImage: "trash")
+                                    }
+                                    .tint(.red)
+                                }
+                        }
+                    }
+
+                    Section {
+                        NavigationLink("Try the obstacles") { ObstacleMenuView() }
+                    }
+
+                    #if DEBUG
+                    Section("Debug") {
+                        Button("Replay onboarding") {
+                            withAnimation(.easeInOut(duration: 0.35)) { didOnboard = false }
+                        }
+                    }
+                    #endif
+                }
+                .scrollContentBackground(.hidden)
+                .sheet(item: $editing) { rule in
+                    RuleEditorView(rule: rule)
+                }
+                .overlay(alignment: .bottom) {
+                    if let deleted = store.lastDeleted {
+                        UndoBanner(ruleName: deleted.rule.name) {
+                            withAnimation { store.undoDelete() }
+                        }
+                        .padding(.horizontal, 16)
+                        .padding(.bottom, 12)
+                        .transition(.move(edge: .bottom).combined(with: .opacity))
+                    }
+                }
+                .animation(.easeInOut(duration: 0.25), value: store.lastDeleted?.rule.id)
+                .alert(
+                    "Are you sure you want to delete “\(ruleToDelete?.name ?? "")”?",
+                    isPresented: Binding(
+                        get: { ruleToDelete != nil },
+                        set: { if !$0 { ruleToDelete = nil } }
+                    )
+                ) {
+                    Button("Cancel", role: .cancel) { ruleToDelete = nil }
+                    Button("Delete", role: .destructive) {
+                        if let rule = ruleToDelete { store.delete(rule) }
+                        ruleToDelete = nil
+                    }
+                } message: {
+                    Text("This removes the rule and stops its obstacles from appearing.")
                 }
             }
-            .animation(.easeInOut(duration: 0.25), value: store.lastDeleted?.rule.id)
-            .alert(
-                "Are you sure you want to delete “\(ruleToDelete?.name ?? "")”?",
-                isPresented: Binding(
-                    get: { ruleToDelete != nil },
-                    set: { if !$0 { ruleToDelete = nil } }
-                )
-            ) {
-                Button("Cancel", role: .cancel) { ruleToDelete = nil }
-                Button("Delete", role: .destructive) {
-                    if let rule = ruleToDelete { store.delete(rule) }
-                    ruleToDelete = nil
-                }
-            } message: {
-                Text("This removes the rule and stops its obstacles from appearing.")
-            }
+            .background(Color.tgMint.ignoresSafeArea())
+            .toolbar(.hidden, for: .navigationBar)
         }
     }
 }

@@ -72,7 +72,27 @@ private struct EdgeSwipeBack: ViewModifier {
     }
 }
 
+/// Lets a full-screen layout adapt to any phone size. The content is placed in a
+/// ScrollView that is at least as tall as the screen, so on large phones it looks
+/// exactly like a fixed layout (Spacers still push things apart), while on smaller
+/// phones it scrolls instead of getting cut off.
+private struct FitsScreen: ViewModifier {
+    func body(content: Content) -> some View {
+        GeometryReader { geo in
+            ScrollView {
+                content
+                    .frame(maxWidth: .infinity, minHeight: geo.size.height, alignment: .top)
+            }
+            .scrollBounceBehavior(.basedOnSize)   // no bounce when everything already fits
+        }
+    }
+}
+
 extension View {
+    func fitsScreen() -> some View {
+        modifier(FitsScreen())
+    }
+
     func edgeSwipeBack(isEnabled: Bool = true, perform action: @escaping () -> Void) -> some View {
         modifier(EdgeSwipeBack(isEnabled: isEnabled, action: action))
     }

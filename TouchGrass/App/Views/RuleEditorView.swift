@@ -1,4 +1,4 @@
-//  RuleEditorView.swift — "New rule": apps, obstacles, days and times, trigger.
+//  RuleEditorView.swift — "New rule": apps, obstacles, days and times, session length.
 
 import SwiftUI
 import FamilyControls
@@ -8,10 +8,6 @@ struct RuleEditorView: View {
     @Environment(\.dismiss) private var dismiss
 
     @State private var rule: Rule
-    // When the obstacle appears. Either or both can be on.
-    @State private var beforeOpening: Bool
-    @State private var whileUsing: Bool
-    @State private var delayMinutes: Int
     @State private var showPicker = false
     @State private var showObstacleMenu = false
     @State private var obstacleChipWidth: CGFloat?   // width of the widest obstacle chip
@@ -19,11 +15,6 @@ struct RuleEditorView: View {
 
     init(rule: Rule) {
         _rule = State(initialValue: rule)
-        // A brand-new rule has no obstacles yet; leave the trigger unselected too.
-        let isNew = rule.obstacles.isEmpty
-        _beforeOpening = State(initialValue: !isNew && rule.trigger.shieldsOnOpen)
-        _whileUsing = State(initialValue: !isNew && rule.trigger.usageMinutes != nil)
-        _delayMinutes = State(initialValue: rule.trigger.usageMinutes ?? 10)
     }
 
     // Mon → Sun, using Calendar weekday numbers (1 = Sunday).
@@ -59,17 +50,13 @@ struct RuleEditorView: View {
         #endif
     }
 
-    private var triggerWarning: String? {
-        !beforeOpening && !whileUsing ? "Choose when the obstacle should appear." : nil
-    }
-
     private var daysWarning: String? {
         rule.weekdays.isEmpty ? "Pick at least one day." : nil
     }
 
     private var canSave: Bool {
         nameWarning == nil && obstaclesWarning == nil && appsWarning == nil
-            && daysWarning == nil && triggerWarning == nil
+            && daysWarning == nil
     }
 
     // MARK: - Body
@@ -186,16 +173,10 @@ struct RuleEditorView: View {
                         }
                     }
 
-                    card("4 · When it kicks in", subtitle: triggerSubtitle) {
-                        HStack(spacing: 10) {
-                            Chip(title: "Before opening", selected: beforeOpening) { beforeOpening.toggle() }
-                            Chip(title: "While using", selected: whileUsing) { whileUsing.toggle() }
-                        }
-                        .padding(.top, 8)   // breathing room below the description
-                        if whileUsing {
-                            Stepper("After \(delayMinutes) min of use", value: $delayMinutes, in: 1...120)
-                        }
-                        warning(triggerWarning)
+                    card("4 · Session length", subtitle: "The obstacle appears when you open the app. After you clear it, you can use the app this long before the obstacle comes back. Everything also resets at midnight.") {
+                        Stepper("\(rule.effectiveUnlockUsageMinutes) min of use",
+                                value: unlockUsageBinding,
+                                in: UnlockAllowance.minimum...UnlockAllowance.maximum)
                     }
 
                     if isExisting {
@@ -263,19 +244,17 @@ struct RuleEditorView: View {
 
     // MARK: - Pieces
 
-    private var triggerSubtitle: String {
-        switch (beforeOpening, whileUsing) {
-        case (true, true):  "The obstacle appears when you open the app, and again after a while."
-        case (false, true): "The obstacle appears after you’ve used the app for a while."
-        case (true, false): "The obstacle appears as soon as you open the app."
-        case (false, false): "Pick one or both."
-        }
-    }
-
     private var stepGoalBinding: Binding<Int> {
         Binding(
             get: { rule.effectiveStepGoal },
             set: { rule.stepGoal = max(StepGoal.minimum, $0) }
+        )
+    }
+
+    private var unlockUsageBinding: Binding<Int> {
+        Binding(
+            get: { rule.effectiveUnlockUsageMinutes },
+            set: { rule.unlockUsageMinutes = min(UnlockAllowance.maximum, max(UnlockAllowance.minimum, $0)) }
         )
     }
 
@@ -356,11 +335,6 @@ struct RuleEditorView: View {
 
     private func save() {
         rule.name = trimmedName
-        switch (beforeOpening, whileUsing) {
-        case (true, true):  rule.trigger = .both(delayMinutes)
-        case (false, true): rule.trigger = .afterMinutes(delayMinutes)
-        default:            rule.trigger = .onOpen
-        }
         store.save(rule)
         dismiss()
     }

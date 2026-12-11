@@ -49,10 +49,10 @@ struct UnlockFlowView: View {
                     Image(systemName: "checkmark.seal.fill")
                         .font(.system(size: 64))
                         .foregroundStyle(Color.tgForest)
-                    Text("Unlocked")
+                    Text("Unlocked for \(rule.effectiveUnlockUsageMinutes) min of use")
                         .font(.tgHeadline)
                         .foregroundStyle(Color.tgInk)
-                    Text("Head back to your app.")
+                    Text("Head back to your app. Once you’ve used it for that long, the obstacle comes back.")
                         .multilineTextAlignment(.center)
                         .foregroundStyle(Color.tgMuted)
                     Button("Done") { router.unlockRule = nil }

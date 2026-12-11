@@ -1,0 +1,55 @@
+//
+//  TouchGrassMonitor.swift
+//  TouchGrassMonitor
+//
+//  Puts shields back up so the obstacle appears again:
+//   - at the start of each rule's schedule (for all-day rules that is midnight),
+//   - when an unlock window ends (end of the day, or after the cooldown if it's close to midnight),
+//   - when the person has used the apps for their chosen session length after unlocking.
+//
+
+import DeviceActivity
+import ManagedSettings
+
+nonisolated final class TouchGrassMonitor: DeviceActivityMonitor {
+
+    override func intervalDidStart(for activity: DeviceActivityName) {
+        super.intervalDidStart(for: activity)
+        // Unlock windows start with the shield lifted on purpose.
+        guard let rule = rule(for: activity), activity.isRuleSchedule else { return }
+        // Start of the schedule (midnight for all-day rules): reset the shield.
+        if rule.isActive() {
+            Shield.apply(rule)
+        }
+    }
+
+    override func intervalDidEnd(for activity: DeviceActivityName) {
+        super.intervalDidEnd(for: activity)
+        guard let rule = rule(for: activity) else { return }
+
+        if activity.isUnlockWindow {
+            // The unlock is over; bring the obstacle back.
+            reshield(rule)
+        } else if !rule.allDay {
+            // A timed window finished, so stop shielding until the next one.
+            Shield.lift(rule.id)
+        }
+    }
+
+    override func eventDidReachThreshold(_ event: DeviceActivityEvent.Name,
+                                         activity: DeviceActivityName) {
+        super.eventDidReachThreshold(event, activity: activity)
+        guard let rule = rule(for: activity) else { return }
+        // The session length is up; bring the obstacle back.
+        reshield(rule)
+    }
+
+    private func reshield(_ rule: Rule) {
+        if rule.isActive() { Shield.apply(rule) }
+    }
+
+    private func rule(for activity: DeviceActivityName) -> Rule? {
+        guard let id = activity.ruleID else { return nil }
+        return RuleArchive.rule(withID: id)
+    }
+}

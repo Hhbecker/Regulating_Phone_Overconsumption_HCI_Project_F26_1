@@ -9,7 +9,7 @@ import DeviceActivity
 enum Shared {
     /// Change this to the App Group you create in Signing & Capabilities.
     /// It must be identical in the app and every extension.
-    static let appGroupID = "group.com.yourname.touchgrass"
+    static let appGroupID = "group.com.hbecker.TouchGrass"
 
     static var defaults: UserDefaults {
         UserDefaults(suiteName: appGroupID) ?? .standard

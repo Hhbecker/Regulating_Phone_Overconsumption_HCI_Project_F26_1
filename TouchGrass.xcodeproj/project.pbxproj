@@ -7,22 +7,133 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		67B728D530CA3314006F946E /* ManagedSettings.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 67B728D430CA3314006F946E /* ManagedSettings.framework */; };
+		67B728D730CA3314006F946E /* ManagedSettingsUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 67B728D630CA3314006F946E /* ManagedSettingsUI.framework */; };
+		67B728DF30CA3314006F946E /* TouchGrassShieldConfiguration.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 67B728D230CA3314006F946E /* TouchGrassShieldConfiguration.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		67B728ED30CA3526006F946E /* ManagedSettings.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 67B728D430CA3314006F946E /* ManagedSettings.framework */; };
+		67B728F530CA3526006F946E /* TouchGrassShieldAction.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 67B728EC30CA3526006F946E /* TouchGrassShieldAction.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		F771E85D30C3443400F8086C /* WrappingStack in Frameworks */ = {isa = PBXBuildFile; productRef = F771E85C30C3443400F8086C /* WrappingStack */; };
 /* End PBXBuildFile section */
 
+/* Begin PBXContainerItemProxy section */
+		67B728DD30CA3314006F946E /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = F701741330B36C1A001048ED /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 67B728D130CA3314006F946E;
+			remoteInfo = TouchGrassShieldConfiguration;
+		};
+		67B728F330CA3526006F946E /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = F701741330B36C1A001048ED /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 67B728EB30CA3526006F946E;
+			remoteInfo = TouchGrassShieldAction;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		67B728E430CA3314006F946E /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				67B728F530CA3526006F946E /* TouchGrassShieldAction.appex in Embed Foundation Extensions */,
+				67B728DF30CA3314006F946E /* TouchGrassShieldConfiguration.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
 /* Begin PBXFileReference section */
+		67B728D230CA3314006F946E /* TouchGrassShieldConfiguration.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = TouchGrassShieldConfiguration.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		67B728D430CA3314006F946E /* ManagedSettings.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = ManagedSettings.framework; path = System/Library/Frameworks/ManagedSettings.framework; sourceTree = SDKROOT; };
+		67B728D630CA3314006F946E /* ManagedSettingsUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = ManagedSettingsUI.framework; path = System/Library/Frameworks/ManagedSettingsUI.framework; sourceTree = SDKROOT; };
+		67B728EC30CA3526006F946E /* TouchGrassShieldAction.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = TouchGrassShieldAction.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		F701741B30B36C1A001048ED /* TouchGrass.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = TouchGrass.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		67B728E030CA3314006F946E /* Exceptions for "TouchGrassShieldConfiguration" folder in "TouchGrassShieldConfiguration" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 67B728D130CA3314006F946E /* TouchGrassShieldConfiguration */;
+		};
+		67B728F630CA3527006F946E /* Exceptions for "TouchGrassShieldAction" folder in "TouchGrassShieldAction" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 67B728EB30CA3526006F946E /* TouchGrassShieldAction */;
+		};
+		67B728FC30CA36A8006F946E /* Exceptions for "TouchGrass" folder in "TouchGrassShieldConfiguration" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Shared/Models.swift,
+				Shared/Shared.swift,
+			);
+			target = 67B728D130CA3314006F946E /* TouchGrassShieldConfiguration */;
+		};
+		67B728FD30CA36A8006F946E /* Exceptions for "TouchGrass" folder in "TouchGrassShieldAction" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Shared/Models.swift,
+				Shared/Shared.swift,
+			);
+			target = 67B728EB30CA3526006F946E /* TouchGrassShieldAction */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
 /* Begin PBXFileSystemSynchronizedRootGroup section */
+		67B728D830CA3314006F946E /* TouchGrassShieldConfiguration */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				67B728E030CA3314006F946E /* Exceptions for "TouchGrassShieldConfiguration" folder in "TouchGrassShieldConfiguration" target */,
+			);
+			path = TouchGrassShieldConfiguration;
+			sourceTree = "<group>";
+		};
+		67B728EE30CA3526006F946E /* TouchGrassShieldAction */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				67B728F630CA3527006F946E /* Exceptions for "TouchGrassShieldAction" folder in "TouchGrassShieldAction" target */,
+			);
+			path = TouchGrassShieldAction;
+			sourceTree = "<group>";
+		};
 		F701741D30B36C1A001048ED /* TouchGrass */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				67B728FC30CA36A8006F946E /* Exceptions for "TouchGrass" folder in "TouchGrassShieldConfiguration" target */,
+				67B728FD30CA36A8006F946E /* Exceptions for "TouchGrass" folder in "TouchGrassShieldAction" target */,
+			);
 			path = TouchGrass;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
+		67B728CF30CA3314006F946E /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				67B728D530CA3314006F946E /* ManagedSettings.framework in Frameworks */,
+				67B728D730CA3314006F946E /* ManagedSettingsUI.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		67B728E930CA3526006F946E /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				67B728ED30CA3526006F946E /* ManagedSettings.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		F701741830B36C1A001048ED /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -34,10 +145,22 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		67B728D330CA3314006F946E /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				67B728D430CA3314006F946E /* ManagedSettings.framework */,
+				67B728D630CA3314006F946E /* ManagedSettingsUI.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
 		F701741230B36C1A001048ED = {
 			isa = PBXGroup;
 			children = (
 				F701741D30B36C1A001048ED /* TouchGrass */,
+				67B728D830CA3314006F946E /* TouchGrassShieldConfiguration */,
+				67B728EE30CA3526006F946E /* TouchGrassShieldAction */,
+				67B728D330CA3314006F946E /* Frameworks */,
 				F701741C30B36C1A001048ED /* Products */,
 			);
 			sourceTree = "<group>";
@@ -46,6 +169,8 @@
 			isa = PBXGroup;
 			children = (
 				F701741B30B36C1A001048ED /* TouchGrass.app */,
+				67B728D230CA3314006F946E /* TouchGrassShieldConfiguration.appex */,
+				67B728EC30CA3526006F946E /* TouchGrassShieldAction.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -53,6 +178,50 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		67B728D130CA3314006F946E /* TouchGrassShieldConfiguration */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 67B728E130CA3314006F946E /* Build configuration list for PBXNativeTarget "TouchGrassShieldConfiguration" */;
+			buildPhases = (
+				67B728CE30CA3314006F946E /* Sources */,
+				67B728CF30CA3314006F946E /* Frameworks */,
+				67B728D030CA3314006F946E /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				67B728D830CA3314006F946E /* TouchGrassShieldConfiguration */,
+			);
+			name = TouchGrassShieldConfiguration;
+			packageProductDependencies = (
+			);
+			productName = TouchGrassShieldConfiguration;
+			productReference = 67B728D230CA3314006F946E /* TouchGrassShieldConfiguration.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		67B728EB30CA3526006F946E /* TouchGrassShieldAction */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 67B728F730CA3527006F946E /* Build configuration list for PBXNativeTarget "TouchGrassShieldAction" */;
+			buildPhases = (
+				67B728E830CA3526006F946E /* Sources */,
+				67B728E930CA3526006F946E /* Frameworks */,
+				67B728EA30CA3526006F946E /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				67B728EE30CA3526006F946E /* TouchGrassShieldAction */,
+			);
+			name = TouchGrassShieldAction;
+			packageProductDependencies = (
+			);
+			productName = TouchGrassShieldAction;
+			productReference = 67B728EC30CA3526006F946E /* TouchGrassShieldAction.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 		F701741A30B36C1A001048ED /* TouchGrass */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = F701742630B36C1D001048ED /* Build configuration list for PBXNativeTarget "TouchGrass" */;
@@ -60,10 +229,13 @@
 				F701741730B36C1A001048ED /* Sources */,
 				F701741830B36C1A001048ED /* Frameworks */,
 				F701741930B36C1A001048ED /* Resources */,
+				67B728E430CA3314006F946E /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				67B728DE30CA3314006F946E /* PBXTargetDependency */,
+				67B728F430CA3526006F946E /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				F701741D30B36C1A001048ED /* TouchGrass */,
@@ -83,9 +255,15 @@
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = 1;
-				LastSwiftUpdateCheck = 2630;
+				LastSwiftUpdateCheck = 2720;
 				LastUpgradeCheck = 2720;
 				TargetAttributes = {
+					67B728D130CA3314006F946E = {
+						CreatedOnToolsVersion = 27.2;
+					};
+					67B728EB30CA3526006F946E = {
+						CreatedOnToolsVersion = 27.2;
+					};
 					F701741A30B36C1A001048ED = {
 						CreatedOnToolsVersion = 26.3;
 					};
@@ -109,11 +287,27 @@
 			projectRoot = "";
 			targets = (
 				F701741A30B36C1A001048ED /* TouchGrass */,
+				67B728D130CA3314006F946E /* TouchGrassShieldConfiguration */,
+				67B728EB30CA3526006F946E /* TouchGrassShieldAction */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
+		67B728D030CA3314006F946E /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		67B728EA30CA3526006F946E /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		F701741930B36C1A001048ED /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -124,6 +318,20 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		67B728CE30CA3314006F946E /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		67B728E830CA3526006F946E /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		F701741730B36C1A001048ED /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -133,7 +341,148 @@
 		};
 /* End PBXSourcesBuildPhase section */
 
+/* Begin PBXTargetDependency section */
+		67B728DE30CA3314006F946E /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 67B728D130CA3314006F946E /* TouchGrassShieldConfiguration */;
+			targetProxy = 67B728DD30CA3314006F946E /* PBXContainerItemProxy */;
+		};
+		67B728F430CA3526006F946E /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 67B728EB30CA3526006F946E /* TouchGrassShieldAction */;
+			targetProxy = 67B728F330CA3526006F946E /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
 /* Begin XCBuildConfiguration section */
+		67B728E230CA3314006F946E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = TouchGrassShieldConfiguration/TouchGrassShieldConfiguration.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 6PKVGW48L8;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = TouchGrassShieldConfiguration/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = TouchGrassShieldConfiguration;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 27.2;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.hbecker.TouchGrass.TouchGrassShieldConfiguration;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		67B728E330CA3314006F946E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = TouchGrassShieldConfiguration/TouchGrassShieldConfiguration.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 6PKVGW48L8;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = TouchGrassShieldConfiguration/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = TouchGrassShieldConfiguration;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 27.2;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.hbecker.TouchGrass.TouchGrassShieldConfiguration;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		67B728F830CA3527006F946E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = TouchGrassShieldAction/TouchGrassShieldAction.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 6PKVGW48L8;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = TouchGrassShieldAction/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = TouchGrassShieldAction;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 27.2;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.hbecker.TouchGrass.TouchGrassShieldAction;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		67B728F930CA3527006F946E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = TouchGrassShieldAction/TouchGrassShieldAction.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 6PKVGW48L8;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = TouchGrassShieldAction/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = TouchGrassShieldAction;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 27.2;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.hbecker.TouchGrass.TouchGrassShieldAction;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
 		F701742430B36C1D001048ED /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -266,7 +615,7 @@
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = FJ7UXL5Y8H;
+				DEVELOPMENT_TEAM = 6PKVGW48L8;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_NSMotionUsageDescription = "TouchGrass counts your steps so you can unlock apps by walking.";
@@ -284,6 +633,7 @@
 				PRODUCT_BUNDLE_IDENTIFIER = com.hbecker.TouchGrass;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
+				REGISTER_APP_GROUPS = YES;
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
@@ -303,7 +653,7 @@
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = FJ7UXL5Y8H;
+				DEVELOPMENT_TEAM = 6PKVGW48L8;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_NSMotionUsageDescription = "TouchGrass counts your steps so you can unlock apps by walking.";
@@ -321,6 +671,7 @@
 				PRODUCT_BUNDLE_IDENTIFIER = com.hbecker.TouchGrass;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
+				REGISTER_APP_GROUPS = YES;
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
@@ -334,6 +685,24 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		67B728E130CA3314006F946E /* Build configuration list for PBXNativeTarget "TouchGrassShieldConfiguration" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				67B728E230CA3314006F946E /* Debug */,
+				67B728E330CA3314006F946E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		67B728F730CA3527006F946E /* Build configuration list for PBXNativeTarget "TouchGrassShieldAction" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				67B728F830CA3527006F946E /* Debug */,
+				67B728F930CA3527006F946E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 		F701741630B36C1A001048ED /* Build configuration list for PBXProject "TouchGrass" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (

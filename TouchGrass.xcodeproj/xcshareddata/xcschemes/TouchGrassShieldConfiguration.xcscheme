@@ -18,6 +18,7 @@
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "67B728D130CA3314006F946E"
                BuildableName = "TouchGrassShieldConfiguration.appex"
+               BlueprintName = "TouchGrassShieldConfiguration"
                ReferencedContainer = "container:TouchGrass.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
@@ -31,6 +32,7 @@
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "F701741A30B36C1A001048ED"
                BuildableName = "TouchGrass.app"
+               BlueprintName = "TouchGrass"
                ReferencedContainer = "container:TouchGrass.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
@@ -62,6 +64,7 @@
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "F701741A30B36C1A001048ED"
             BuildableName = "TouchGrass.app"
+            BlueprintName = "TouchGrass"
             ReferencedContainer = "container:TouchGrass.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
@@ -80,6 +83,7 @@
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "F701741A30B36C1A001048ED"
             BuildableName = "TouchGrass.app"
+            BlueprintName = "TouchGrass"
             ReferencedContainer = "container:TouchGrass.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>

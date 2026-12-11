@@ -9,11 +9,17 @@ struct ObstacleMenuView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 12) {
-                Text("Digital obstacles")
-                    .font(.tgTitle)
-                    .foregroundStyle(Color.tgInk)
+                HStack {
+                    Text("Digital obstacles")
+                        .font(.tgTitle)
+                        .foregroundStyle(Color.tgInk)
+                    Spacer()
+                    HelpButton()
+                }
                 Text("Tap one to try it. You’ll face your chosen obstacle each time you open a blocked app.")
-                    .foregroundStyle(Color.tgMuted)
+                    .font(.title3)
+                    .fontWeight(.medium)
+                    .foregroundStyle(Color.tgForest)   // darker than tgMuted for better contrast on mint
                     .padding(.bottom, 8)
 
                 ForEach(ObstacleKind.allCases) { kind in

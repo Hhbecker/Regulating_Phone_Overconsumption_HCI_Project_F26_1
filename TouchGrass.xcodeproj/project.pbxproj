@@ -13,7 +13,6 @@
 		67B728DF30CA3314006F946E /* TouchGrassShieldConfiguration.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 67B728D230CA3314006F946E /* TouchGrassShieldConfiguration.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		67B728ED30CA3526006F946E /* ManagedSettings.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 67B728D430CA3314006F946E /* ManagedSettings.framework */; };
 		67B728F530CA3526006F946E /* TouchGrassShieldAction.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 67B728EC30CA3526006F946E /* TouchGrassShieldAction.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
-		F771E85D30C3443400F8086C /* WrappingStack in Frameworks */ = {isa = PBXBuildFile; productRef = F771E85C30C3443400F8086C /* WrappingStack */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -179,7 +178,6 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				F771E85D30C3443400F8086C /* WrappingStack in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -308,7 +306,6 @@
 			);
 			name = TouchGrass;
 			packageProductDependencies = (
-				F771E85C30C3443400F8086C /* WrappingStack */,
 			);
 			productName = TouchGrass;
 			productReference = F701741B30B36C1A001048ED /* TouchGrass.app */;
@@ -348,7 +345,6 @@
 			mainGroup = F701741230B36C1A001048ED;
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
-				F771E85B30C3443400F8086C /* XCRemoteSwiftPackageReference "swiftui-wrapping-stack" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = F701741C30B36C1A001048ED /* Products */;
@@ -884,25 +880,6 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
-
-/* Begin XCRemoteSwiftPackageReference section */
-		F771E85B30C3443400F8086C /* XCRemoteSwiftPackageReference "swiftui-wrapping-stack" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/diniska/swiftui-wrapping-stack";
-			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 1.1.0;
-			};
-		};
-/* End XCRemoteSwiftPackageReference section */
-
-/* Begin XCSwiftPackageProductDependency section */
-		F771E85C30C3443400F8086C /* WrappingStack */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = F771E85B30C3443400F8086C /* XCRemoteSwiftPackageReference "swiftui-wrapping-stack" */;
-			productName = WrappingStack;
-		};
-/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = F701741330B36C1A001048ED /* Project object */;
 }

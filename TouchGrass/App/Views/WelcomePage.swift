@@ -65,8 +65,12 @@ struct WelcomeView: View {
 
             VStack(alignment: .leading, spacing: 28) {
                 VStack(alignment: .leading, spacing: 16) {
-                    Text("TouchGrass")
-                        .font(.system(size: 46, weight: .bold))   // Outfit in the prototype
+                    HStack {
+                        Text("TouchGrass")
+                            .font(.system(size: 46, weight: .bold))   // Outfit in the prototype
+                        Spacer()
+                        HelpButton()
+                    }
                     Text("Welcome to TouchGrass! Look through our menu of digital obstacles, then choose which social media apps to apply them to.")
                         .font(.system(size: 21, weight: .medium))
                         .fixedSize(horizontal: false, vertical: true)
@@ -117,9 +121,13 @@ struct PermissionsView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
-            Text("Two quick permissions")
-                .font(.tgTitle)
-                .foregroundStyle(Color.tgInk)
+            HStack {
+                Text("Two quick permissions")
+                    .font(.tgTitle)
+                    .foregroundStyle(Color.tgInk)
+                Spacer()
+                HelpButton()
+            }
 
             permissionCard(
                 icon: "hourglass",
@@ -190,11 +198,11 @@ struct PermissionsView: View {
                 .background(Color.tgChip, in: RoundedRectangle(cornerRadius: 14))
                 .foregroundStyle(Color.tgForest)
             VStack(alignment: .leading, spacing: 6) {
-                Text(title).font(.headline).foregroundStyle(Color.tgInk)
-                Text(text).font(.subheadline).foregroundStyle(Color.tgMuted)
+                Text(title).font(.title3.bold()).foregroundStyle(Color.tgInk)
+                Text(text).font(.body).foregroundStyle(Color.tgMuted)
                 if granted {
                     Label("Allowed", systemImage: "checkmark.circle.fill")
-                        .font(.subheadline.bold())
+                        .font(.body.bold())
                         .foregroundStyle(Color.tgForest)
                 } else {
                     Button(action: action) {
@@ -204,7 +212,7 @@ struct PermissionsView: View {
                                 if loading { ProgressView().tint(.white) }
                             }
                     }
-                    .font(.subheadline.bold())
+                    .font(.body.bold())
                     .buttonStyle(.borderedProminent)
                     .allowsHitTesting(!loading)
                     .accessibilityLabel(loading ? "Requesting permission" : "Allow")

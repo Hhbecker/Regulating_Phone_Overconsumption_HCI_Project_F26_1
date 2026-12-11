@@ -27,14 +27,15 @@ final class ShieldConfigurationExtension: ShieldConfigurationDataSource {
             backgroundColor: mint,
             icon: grassIcon,
             subtitle: ShieldConfiguration.Label(
-                text: "To access this app:\n1. Open TouchGrass\n2. Complete obstacle(s)\n3. Return to this app",
+                text: "This app will not be accessible until the obstacle on TouchGrass is completed",
                 color: muted
             ),
             primaryButtonLabel: ShieldConfiguration.Label(text: "Complete Obstacle", color: .white),
             primaryButtonBackgroundColor: forest,
-            secondaryButtonLabel: ShieldConfiguration.Label(text: "Close App", color: forest)
+            secondaryButtonLabel: ShieldConfiguration.Label(text: "Close App", color: .white)
         )
     }
+    
 
     override func configuration(shielding application: Application) -> ShieldConfiguration {
         configuration

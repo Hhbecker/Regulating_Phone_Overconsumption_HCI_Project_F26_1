@@ -38,24 +38,14 @@ final class ScreenTimeManager: ObservableObject {
         remove(rule)
         guard rule.isEnabled, isAuthorized else { return }
 
-        var events: [DeviceActivityEvent.Name: DeviceActivityEvent] = [:]
-        if let minutes = rule.trigger.usageMinutes {
-            events[.timeLimit] = DeviceActivityEvent(
-                applications: rule.selection.applicationTokens,
-                categories: rule.selection.categoryTokens,
-                webDomains: [],          // websites are deliberately ignored
-                threshold: DateComponents(minute: minutes)
-            )
-        }
-
         do {
-            try center.startMonitoring(.rule(rule.id), during: schedule(for: rule), events: events)
+            try center.startMonitoring(.rule(rule.id), during: schedule(for: rule))
         } catch {
             print("Could not start monitoring:", error)
         }
 
         // If we're already inside the window, shield right away rather than waiting.
-        if rule.trigger.shieldsOnOpen, rule.isActive() {
+        if rule.isActive() {
             Shield.apply(rule)
         }
     }
@@ -66,22 +56,35 @@ final class ScreenTimeManager: ObservableObject {
     }
 
     /// Called after the person clears their obstacles. Lifts the shield and starts a
-    /// one-off window; when it ends, the monitor extension puts the shield back.
+    /// one-off window that runs until the end of the day. The monitor extension puts the
+    /// shield back once the apps have been used for `unlockUsageMinutes`, or at the end of
+    /// the window (the repeating schedule also resets the shield at midnight).
     func grantUnlock(for rule: Rule) {
         Shield.lift(rule.id)
         Shared.defaults.removeObject(forKey: Shared.pendingUnlockKey)
 
         let now = Date()
-        let end = now.addingTimeInterval(TimeInterval(max(rule.unlockMinutes, 15) * 60))
         let cal = Calendar.current
+        // Screen Time schedules must be at least 15 minutes long. Near midnight, run
+        // past it; the midnight reset still re-shields at the start of the new day.
+        let endOfDay = cal.date(bySettingHour: 23, minute: 59, second: 0, of: now) ?? now
+        let minimumEnd = now.addingTimeInterval(15 * 60)
+        let end = max(endOfDay, minimumEnd)
         let window = DeviceActivitySchedule(
             intervalStart: cal.dateComponents([.hour, .minute, .second], from: now),
             intervalEnd: cal.dateComponents([.hour, .minute, .second], from: end),
             repeats: false
         )
+        let allowance = DeviceActivityEvent(
+            applications: rule.selection.applicationTokens,
+            categories: rule.selection.categoryTokens,
+            webDomains: [],
+            threshold: DateComponents(minute: rule.effectiveUnlockUsageMinutes)
+        )
         center.stopMonitoring([.unlock(rule.id)])
         do {
-            try center.startMonitoring(.unlock(rule.id), during: window)
+            try center.startMonitoring(.unlock(rule.id), during: window,
+                                       events: [.unlockAllowance: allowance])
         } catch {
             print("Could not start unlock window:", error)
         }

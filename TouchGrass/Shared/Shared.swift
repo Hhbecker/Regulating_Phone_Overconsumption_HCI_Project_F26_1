@@ -27,10 +27,20 @@ extension DeviceActivityName {
     static func rule(_ id: UUID) -> Self { Self("rule.\(id.uuidString)") }
     /// A one-off unlock window after someone clears their obstacle.
     static func unlock(_ id: UUID) -> Self { Self("unlock.\(id.uuidString)") }
+
+    var isRuleSchedule: Bool { rawValue.hasPrefix("rule.") }
+    var isUnlockWindow: Bool { rawValue.hasPrefix("unlock.") }
+
+    /// The rule this activity belongs to, parsed back out of its name.
+    var ruleID: UUID? {
+        guard let dot = rawValue.firstIndex(of: ".") else { return nil }
+        return UUID(uuidString: String(rawValue[rawValue.index(after: dot)...]))
+    }
 }
 
 extension DeviceActivityEvent.Name {
-    static let timeLimit = Self("timeLimit")
+    /// After unlocking: re-shield once the person has used the apps for the session length.
+    static let unlockAllowance = Self("unlockAllowance")
 }
 
 extension ManagedSettingsStore.Name {

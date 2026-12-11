@@ -148,11 +148,7 @@ struct RuleRow: View {
     let rule: Rule
 
     private var triggerText: String {
-        switch rule.trigger {
-        case .onOpen: "As soon as the app opens"
-        case .afterMinutes(let m): "After \(m) min in the app"
-        case .both(let m): "On open and after \(m) min in the app"
-        }
+        "Every open · \(rule.effectiveUnlockUsageMinutes) min sessions"
     }
 
     var body: some View {

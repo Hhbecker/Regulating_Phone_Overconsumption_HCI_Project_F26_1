@@ -22,11 +22,6 @@ struct ObstacleView: View {
                     trialBanner
                 }
 
-                Image(systemName: kind.symbol)
-                    .font(.system(size: 36))
-                    .frame(width: 72, height: 72)
-                    .background(Color.tgChip, in: RoundedRectangle(cornerRadius: 20))
-                    .foregroundStyle(Color.tgForest)
                 Text(kind.title)
                     .font(.tgHeadline)
                     .foregroundStyle(Color.tgInk)

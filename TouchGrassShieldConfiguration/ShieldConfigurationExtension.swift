@@ -8,6 +8,9 @@
 import ManagedSettings
 import ManagedSettingsUI
 import UIKit
+import os
+
+private let log = Logger(subsystem: "com.hbecker.TouchGrass", category: "ShieldConfiguration")
 
 final class ShieldConfigurationExtension: ShieldConfigurationDataSource {
     // The extension is a separate process, so it can't use the app's Theme.swift;
@@ -30,7 +33,7 @@ final class ShieldConfigurationExtension: ShieldConfigurationDataSource {
                 text: "This app will not be accessible until the obstacle on TouchGrass is completed",
                 color: muted
             ),
-            primaryButtonLabel: ShieldConfiguration.Label(text: "Complete Obstacle", color: .white),
+            primaryButtonLabel: ShieldConfiguration.Label(text: "See Obstacle", color: .white),
             primaryButtonBackgroundColor: forest,
             secondaryButtonLabel: ShieldConfiguration.Label(text: "Close App", color: .white)
         )
@@ -38,11 +41,15 @@ final class ShieldConfigurationExtension: ShieldConfigurationDataSource {
     
 
     override func configuration(shielding application: Application) -> ShieldConfiguration {
-        configuration
+        UnlockTarget.rememberShielded(application.token)
+        return configuration
     }
 
     override func configuration(shielding application: Application, in category: ActivityCategory) -> ShieldConfiguration {
-        configuration
+        // The category's shield button doesn't say which app was opened, so remember it here.
+        log.notice("shielding app in category; token available: \(application.token != nil), bundle id: \(application.bundleIdentifier ?? "nil")")
+        UnlockTarget.rememberShielded(application.token)
+        return configuration
     }
 
     override func configuration(shielding webDomain: WebDomain) -> ShieldConfiguration {

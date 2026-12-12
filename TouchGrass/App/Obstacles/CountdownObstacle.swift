@@ -18,12 +18,11 @@ struct CountdownObstacle: View {
                 .monospacedDigit()
                 .contentTransition(.numericText())
                 .foregroundStyle(Color.tgForest)
-            Text(remaining > 0 ? "Take a breath. Do you really need this app right now?" : "Okay, you waited.")
-                .multilineTextAlignment(.center)
-                .foregroundStyle(Color.tgMuted)
             if remaining == 0 {
                 Button("Continue", action: onComplete)
                     .buttonStyle(TGPrimaryButtonStyle())
+            } else {
+                ObstacleCloseButton()
             }
         }
         .task {

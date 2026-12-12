@@ -20,6 +20,8 @@ struct StepGoalObstacle: View {
                 #if DEBUG
                 Button("Skip (debug only)", action: onComplete)
                     .buttonStyle(TGPrimaryButtonStyle())
+                #else
+                ObstacleCloseButton()
                 #endif
             } else if let steps {
                 ProgressView(value: Double(min(steps, target)), total: Double(target))
@@ -33,9 +35,11 @@ struct StepGoalObstacle: View {
                 } else {
                     Text("Go touch some grass. This updates as you walk.")
                         .foregroundStyle(Color.tgMuted)
+                    ObstacleCloseButton()
                 }
             } else {
                 ProgressView()
+                ObstacleCloseButton()
             }
         }
         .onAppear(perform: start)

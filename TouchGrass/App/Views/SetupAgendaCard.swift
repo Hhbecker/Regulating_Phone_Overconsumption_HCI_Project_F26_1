@@ -2,8 +2,8 @@ import SwiftUI
 
 struct SetupAgendaCard: View {
     private let steps = [
-        "Learn about the obstacles",
-        "Create obstacle rules"
+        "Learn about the obstacles","Enable permissions",
+        "Apply obstacles to apps of your choosing"
     ]
 
     var body: some View {
@@ -24,6 +24,7 @@ struct SetupAgendaCard: View {
 
                         Text(title)
                             .font(.system(size: 16, weight: .medium))
+                            .fixedSize(horizontal: false, vertical: true)   // wrap to extra lines instead of truncating
                     }
                     .accessibilityElement(children: .combine)
                     .accessibilityLabel("Step \(index + 1): \(title)")

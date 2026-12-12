@@ -28,6 +28,7 @@ struct MathObstacle: View {
             Button("Check", action: check)
                 .buttonStyle(TGPrimaryButtonStyle())
                 .disabled(answer.isEmpty)
+            ObstacleCloseButton()
         }
         .onAppear { focused = true }
     }

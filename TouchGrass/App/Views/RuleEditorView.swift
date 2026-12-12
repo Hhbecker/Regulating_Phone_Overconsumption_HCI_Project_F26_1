@@ -155,7 +155,7 @@ struct RuleEditorView: View {
                         }
                         HStack(spacing: 8) {
                             preset("Every day", Set(1...7))
-                            preset("School nights", [1, 2, 3, 4, 5])
+                            preset("Weekdays", [1, 2, 3, 4, 5])
                             preset("Weekends", [7, 1])
                         }
                         warning(daysWarning)

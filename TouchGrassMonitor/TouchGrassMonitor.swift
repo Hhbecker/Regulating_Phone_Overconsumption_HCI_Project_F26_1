@@ -29,7 +29,7 @@ nonisolated final class TouchGrassMonitor: DeviceActivityMonitor {
 
         if activity.isUnlockWindow {
             // The unlock is over; bring the obstacle back.
-            reshield(rule)
+            reshield(rule, activity: activity)
         } else if !rule.allDay {
             // A timed window finished, so stop shielding until the next one.
             Shield.lift(rule.id)
@@ -41,11 +41,17 @@ nonisolated final class TouchGrassMonitor: DeviceActivityMonitor {
         super.eventDidReachThreshold(event, activity: activity)
         guard let rule = rule(for: activity) else { return }
         // The session length is up; bring the obstacle back.
-        reshield(rule)
+        reshield(rule, activity: activity)
     }
 
-    private func reshield(_ rule: Rule) {
-        if rule.isActive() { Shield.apply(rule) }
+    /// Unlock windows belong to a single app, so only that app gets its shield back.
+    private func reshield(_ rule: Rule, activity: DeviceActivityName) {
+        guard rule.isActive() else { return }
+        if let key = activity.unlockTargetKey, let target = UnlockTarget.lookup(key: key) {
+            Shield.restore(rule, target: target)
+        } else {
+            Shield.apply(rule)
+        }
     }
 
     private func rule(for activity: DeviceActivityName) -> Rule? {

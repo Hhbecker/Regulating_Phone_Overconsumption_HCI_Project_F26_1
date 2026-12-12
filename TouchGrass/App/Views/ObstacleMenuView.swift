@@ -1,4 +1,4 @@
-//  ObstacleMenuView.swift — "Digital obstacles": tap one to try it.
+//  ObstacleMenuView.swift — "Obstacles Menu": tap one to try it.
 
 import SwiftUI
 
@@ -10,7 +10,7 @@ struct ObstacleMenuView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 12) {
                 HStack {
-                    Text("Digital obstacles")
+                    Text("Obstacles Menu")
                         .font(.tgTitle)
                         .foregroundStyle(Color.tgInk)
                     Spacer()
@@ -42,6 +42,7 @@ struct ObstacleMenuView: View {
         .background(Color.tgMint.ignoresSafeArea())
         .sheet(item: $trying) { kind in
             ObstacleView(kind: kind, isTrial: true) { trying = nil }
+                .interactiveDismissDisabled()
         }
     }
 }

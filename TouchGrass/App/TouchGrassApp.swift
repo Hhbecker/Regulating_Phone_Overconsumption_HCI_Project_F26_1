@@ -60,7 +60,7 @@ struct RootView: View {
             }
         }
         .sheet(item: $router.unlockRule) { rule in
-            UnlockFlowView(rule: rule)
+            UnlockFlowView(rule: rule, target: router.unlockTarget)
                 .environmentObject(screenTime)
                 .interactiveDismissDisabled()
         }
@@ -73,12 +73,17 @@ struct RootView: View {
 final class Router: ObservableObject {
     static let shared = Router()
     @Published var unlockRule: Rule?
+    /// The single app of `unlockRule` whose obstacle is being cleared.
+    var unlockTarget: UnlockTarget?
 
     func checkPendingUnlock() {
         guard unlockRule == nil,
               let idString = Shared.defaults.string(forKey: Shared.pendingUnlockKey),
               let id = UUID(uuidString: idString),
-              let rule = RuleArchive.rule(withID: id) else { return }
+              let rule = RuleArchive.rule(withID: id),
+              let targetKey = Shared.defaults.string(forKey: Shared.pendingUnlockTargetKey),
+              let target = UnlockTarget.lookup(key: targetKey) else { return }
+        unlockTarget = target
         unlockRule = rule
     }
 }

@@ -51,7 +51,8 @@ final class ScreenTimeManager: ObservableObject {
     }
 
     func remove(_ rule: Rule) {
-        center.stopMonitoring([.rule(rule.id), .unlock(rule.id)])
+        let unlockWindows = center.activities.filter { $0.isUnlockWindow && $0.ruleID == rule.id }
+        center.stopMonitoring([.rule(rule.id)] + unlockWindows)
         Shield.lift(rule.id)
     }
 
@@ -59,9 +60,11 @@ final class ScreenTimeManager: ObservableObject {
     /// one-off window that runs until the end of the day. The monitor extension puts the
     /// shield back once the apps have been used for `unlockUsageMinutes`, or at the end of
     /// the window (the repeating schedule also resets the shield at midnight).
-    func grantUnlock(for rule: Rule) {
-        Shield.lift(rule.id)
+    func grantUnlock(for rule: Rule, target: UnlockTarget) {
+        // Only this app is unlocked; the rule's other apps stay shielded.
+        Shield.lift(rule.id, target: target)
         Shared.defaults.removeObject(forKey: Shared.pendingUnlockKey)
+        Shared.defaults.removeObject(forKey: Shared.pendingUnlockTargetKey)
 
         let now = Date()
         let cal = Calendar.current
@@ -75,15 +78,23 @@ final class ScreenTimeManager: ObservableObject {
             intervalEnd: cal.dateComponents([.hour, .minute, .second], from: end),
             repeats: false
         )
+        target.register()
+        let apps: Set<ApplicationToken>
+        let categories: Set<ActivityCategoryToken>
+        switch target {
+        case .app(let token): (apps, categories) = ([token], [])
+        case .category(let token): (apps, categories) = ([], [token])
+        }
         let allowance = DeviceActivityEvent(
-            applications: rule.selection.applicationTokens,
-            categories: rule.selection.categoryTokens,
+            applications: apps,
+            categories: categories,
             webDomains: [],
             threshold: DateComponents(minute: rule.effectiveUnlockUsageMinutes)
         )
-        center.stopMonitoring([.unlock(rule.id)])
+        let name = DeviceActivityName.unlock(rule.id, target: target)
+        center.stopMonitoring([name])
         do {
-            try center.startMonitoring(.unlock(rule.id), during: window,
+            try center.startMonitoring(name, during: window,
                                        events: [.unlockAllowance: allowance])
         } catch {
             print("Could not start unlock window:", error)

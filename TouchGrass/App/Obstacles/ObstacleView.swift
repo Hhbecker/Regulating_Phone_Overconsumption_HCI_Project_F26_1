@@ -2,8 +2,41 @@
 
 import SwiftUI
 
+private struct ObstacleCloseKey: EnvironmentKey {
+    static let defaultValue: () -> Void = {}
+}
+
+extension EnvironmentValues {
+    /// Closes the current obstacle page (exits the unlock flow or trial).
+    var obstacleClose: () -> Void {
+        get { self[ObstacleCloseKey.self] }
+        set { self[ObstacleCloseKey.self] = newValue }
+    }
+}
+
+/// Shown on an obstacle page until the obstacle's own "Continue"/"Check" button replaces it.
+struct ObstacleCloseButton: View {
+    @Environment(\.obstacleClose) private var close
+
+    var body: some View {
+        // Styling lives inside the label so the whole card is tappable, not just the text.
+        Button(action: close) {
+            Text("Close")
+                .font(.headline)
+                .foregroundStyle(Color.tgForest)
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 14)
+                .background(Color.tgCard, in: RoundedRectangle(cornerRadius: 16))
+                .contentShape(RoundedRectangle(cornerRadius: 16))
+        }
+        .buttonStyle(.plain)
+    }
+}
+
 struct ObstacleView: View {
     let kind: ObstacleKind
+    /// Called when the user taps "Close". Defaults to dismissing via `onComplete` (trial mode).
+    var onClose: (() -> Void)? = nil
     var stepGoal: Int = StepGoal.minimum
     var timerSeconds: Int = TimerLength.standard
     /// True when the user is just trying the obstacle from the menu, not unlocking an app.
@@ -37,6 +70,7 @@ struct ObstacleView: View {
             .padding(24)
             .frame(maxWidth: .infinity)
         }
+        .environment(\.obstacleClose, onClose ?? onComplete)
         .scrollDismissesKeyboard(.interactively)
         .scrollBounceBehavior(.basedOnSize)
         .background(Color.tgMint.ignoresSafeArea())
@@ -56,22 +90,16 @@ struct ObstacleView: View {
                 .font(.title3)
                 .foregroundStyle(Color.tgForest)
             VStack(alignment: .leading, spacing: 6) {
-                Text("Just try it out, you don’t have to get it right yet!")
+                Text("You don’t have to complete this obstacle now!")
                     .font(.title3.bold())
                     .foregroundStyle(Color.tgInk)
                     .fixedSize(horizontal: false, vertical: true)
-                Text("Once a rule is set, you’ll need to complete it to open the app.")
+                Text("Just try it out.")
                     .font(.body)
                     .foregroundStyle(Color.tgMuted)
                     .fixedSize(horizontal: false, vertical: true)
             }
             Spacer(minLength: 0)
-            VStack(spacing: 4) {
-                Button("Close", action: onComplete)
-                    .font(.body.bold())
-                    .foregroundStyle(Color.tgForest)
-                HelpButton()
-            }
         }
         .padding(16)
         .background(Color.tgCard, in: RoundedRectangle(cornerRadius: 16))

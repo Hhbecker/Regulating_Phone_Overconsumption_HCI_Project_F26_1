@@ -71,7 +71,7 @@ struct WelcomeView: View {
                         Spacer()
                         HelpButton()
                     }
-                    Text("Welcome to TouchGrass! Look through our menu of digital obstacles, then choose which social media apps to apply them to.")
+                    Text("Welcome to TouchGrass!")
                         .font(.system(size: 21, weight: .medium))
                         .fixedSize(horizontal: false, vertical: true)
                 }

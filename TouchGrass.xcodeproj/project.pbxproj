@@ -452,7 +452,7 @@
 				INFOPLIST_FILE = TouchGrassMonitor/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = TouchGrassMonitor;
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
-				IPHONEOS_DEPLOYMENT_TARGET = 27.2;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -484,7 +484,7 @@
 				INFOPLIST_FILE = TouchGrassMonitor/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = TouchGrassMonitor;
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
-				IPHONEOS_DEPLOYMENT_TARGET = 27.2;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -883,3 +883,4 @@
 	};
 	rootObject = F701741330B36C1A001048ED /* Project object */;
 }
+

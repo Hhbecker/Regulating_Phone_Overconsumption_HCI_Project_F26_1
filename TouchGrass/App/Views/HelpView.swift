@@ -63,14 +63,15 @@ struct HelpView: View {
                         "**Apps:** tap **Choose apps**. Search or open a category, tap the circle next to each app until it shows a tick, then tap **Done**. The button will say how many you chose.",
                         "**Obstacles:** tap one or more. The number on each shows the order they come in.",
                         "**Days and times:** pick the days. Turn off **All day** to choose a start and end time.",
+                        "**Session length:** how long you can use an app after clearing its obstacle.",
                         "If something is missing, red text tells you what to fix before you can save."
                     ])
 
                     section("When it kicks in", icon: "clock", points: [
-                        "**Before opening:** the obstacle shows up as soon as you open the app.",
-                        "**While using:** the app opens normally. The obstacle shows up after you’ve used it for a set number of minutes.",
-                        "To change the minutes, turn on **While using**, then tap **+** or **−** next to “After … min of use”.",
-                        "You can turn on both."
+                        "The obstacle shows up every time you open a blocked app.",
+                        "Once you clear it, you can use that app for your session length (1 to 60 minutes).",
+                        "After that, the obstacle comes back. Everything also resets at midnight.",
+                        "To change the session length, open the rule and tap **+** or **−** under **Session length**."
                     ])
 
                     section("Changing a rule", icon: "pencil", points: [
@@ -89,9 +90,9 @@ struct HelpView: View {
 
                     section("When you open a blocked app", icon: "lock", points: [
                         "You’ll see a TouchGrass screen instead of the app.",
-                        "Tap the notification that appears to open your obstacle.",
-                        "Finish the obstacle and the app unlocks.",
-                        "Tap **Not now** if you change your mind."
+                        "Tap **See Obstacle**, then tap the notification that appears to open TouchGrass.",
+                        "Finish the obstacle and that app unlocks. Your other blocked apps stay blocked.",
+                        "Tap **Close App** if you change your mind."
                     ])
 
                     section("Getting around", icon: "arrow.uturn.backward", points: [

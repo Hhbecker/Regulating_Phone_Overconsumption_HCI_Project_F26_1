@@ -155,7 +155,7 @@ struct RuleEditorView: View {
                         }
                         HStack(spacing: 8) {
                             preset("Every day", Set(1...7))
-                            preset("Weekdays", [1, 2, 3, 4, 5])
+                            preset("Weekdays", [2, 3, 4, 5, 6])   // Mon–Fri (1 = Sunday)
                             preset("Weekends", [7, 1])
                         }
                         warning(daysWarning)
@@ -194,7 +194,7 @@ struct RuleEditorView: View {
                 .padding(20)
             }
             .background(Color.tgMint.ignoresSafeArea())
-            .navigationTitle("New rule")
+            .navigationTitle(isExisting ? "Edit rule" : "New rule")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {

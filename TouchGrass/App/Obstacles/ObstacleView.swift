@@ -26,7 +26,7 @@ struct ObstacleCloseButton: View {
                 .foregroundStyle(Color.tgForest)
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 14)
-                .background(Color.tgCard, in: RoundedRectangle(cornerRadius: 16))
+                .tgCardBackground(cornerRadius: 16)
                 .contentShape(RoundedRectangle(cornerRadius: 16))
         }
         .buttonStyle(.plain)
@@ -102,7 +102,7 @@ struct ObstacleView: View {
             Spacer(minLength: 0)
         }
         .padding(16)
-        .background(Color.tgCard, in: RoundedRectangle(cornerRadius: 16))
+        .tgCardBackground(cornerRadius: 16)
         .accessibilityElement(children: .contain)
     }
 
@@ -131,16 +131,16 @@ private struct SuccessOverlay: View {
 
     var body: some View {
         ZStack {
-            Color.tgForest.ignoresSafeArea()
+            Color.tgSuccessBackground.ignoresSafeArea()
             VStack(spacing: 20) {
                 Image(systemName: "checkmark.circle.fill")
                     .font(.system(size: 96, weight: .semibold))
-                    .foregroundStyle(Color.tgMint)
+                    .foregroundStyle(Color.tgSuccessForeground)
                     .scaleEffect(appeared ? 1 : 0.3)
                     .symbolEffect(.bounce, value: appeared)
                 Text("Correct!")
                     .font(.tgTitle)
-                    .foregroundStyle(Color.tgMint)
+                    .foregroundStyle(Color.tgSuccessForeground)
                     .opacity(appeared ? 1 : 0)
                     .offset(y: appeared ? 0 : 12)
             }

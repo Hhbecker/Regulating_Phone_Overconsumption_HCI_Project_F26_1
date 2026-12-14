@@ -149,7 +149,7 @@ struct RuleRow: View {
     let rule: Rule
 
     private var triggerText: String {
-        "Every open · \(rule.effectiveUnlockUsageMinutes) min sessions"
+        "\(rule.effectiveUnlockUsageMinutes) min sessions"
     }
 
     var body: some View {

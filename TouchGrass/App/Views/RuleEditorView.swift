@@ -12,6 +12,7 @@ struct RuleEditorView: View {
     @State private var showObstacleMenu = false
     @State private var obstacleChipWidth: CGFloat?   // width of the widest obstacle chip
     @State private var confirmingDelete = false
+    @State private var isEditingExisting = false   // captured on appear; drives the title
 
     init(rule: Rule) {
         _rule = State(initialValue: rule)
@@ -194,8 +195,10 @@ struct RuleEditorView: View {
                 .padding(20)
             }
             .background(Color.tgMint.ignoresSafeArea())
-            .navigationTitle(isExisting ? "Edit rule" : "New rule")
+            .navigationTitle(isEditingExisting ? "Edit rule" : "New rule")
             .navigationBarTitleDisplayMode(.inline)
+            // Snapshot once so the title doesn't flip to "Edit rule" while a new rule's sheet dismisses after saving.
+            .onAppear { isEditingExisting = isExisting }
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Cancel") { dismiss() }

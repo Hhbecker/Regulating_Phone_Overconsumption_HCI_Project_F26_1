@@ -49,7 +49,7 @@ TouchGrass uses Apple's Screen Time APIs. Rules are stored in a shared App Group
 **Tools**
 
 - A Mac with **Xcode 27** or later (iOS 27 SDK)
-- An **iPhone running iOS 27.2 or later**. The Screen Time features don't work in the Simulator; see [Running the app](#running-the-app).
+- An **iPhone running iOS 26.0 or later**. The Screen Time features don't work in the Simulator; see [Running the app](#running-the-app).
 - An **Apple Developer account** selected in Xcode (needed to sign the Family Controls and App Group entitlements)
 
 **Apple frameworks**

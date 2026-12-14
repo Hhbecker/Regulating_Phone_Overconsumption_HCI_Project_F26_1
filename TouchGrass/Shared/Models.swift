@@ -50,31 +50,16 @@ enum ObstacleKind: String, Codable, CaseIterable, Identifiable {
     }
 }
 
-enum Trigger: Codable, Equatable {
-    case onOpen               // obstacle before the app opens
-    case afterMinutes(Int)    // obstacle after this many minutes of use
-    case both(Int)            // before opening, and again after this many minutes of use
-
-    /// True when the app should be shielded as soon as the rule's window starts.
-    var shieldsOnOpen: Bool {
-        switch self {
-        case .onOpen, .both: true
-        case .afterMinutes: false
-        }
-    }
-
-    /// Minutes of use before the obstacle (re)appears, if this trigger has a usage limit.
-    var usageMinutes: Int? {
-        switch self {
-        case .onOpen: nil
-        case .afterMinutes(let m), .both(let m): m
-        }
-    }
-}
-
 enum StepGoal {
     static let minimum = 1_000
     static let maximum = 50_000
+}
+
+/// Session length: how long the apps can be used after an obstacle is cleared, before it comes back.
+enum UnlockAllowance {
+    static let minimum = 1
+    static let maximum = 60
+    static let standard = 5
 }
 
 enum TimerLength {
@@ -96,12 +81,12 @@ struct Rule: Codable, Identifiable, Equatable {
     var name = "New rule"
     var selection = FamilyActivitySelection()
     var obstacles: [ObstacleKind] = [.timer]          // run in this order
-    var trigger: Trigger = .onOpen
     var weekdays: Set<Int> = Set(1...7)               // Calendar weekday: 1 = Sunday … 7 = Saturday
     var allDay = true
     var start = DateComponents(hour: 22, minute: 0)
     var end = DateComponents(hour: 2, minute: 0)
     var unlockMinutes = 15                            // Screen Time schedules can't be shorter than 15 min
+    var unlockUsageMinutes: Int? = nil                // nil = use the default allowance after unlocking
     var stepGoal: Int? = nil                          // nil = use the minimum
     var timerSeconds: Int? = nil                      // nil = use the standard 10 seconds
 
@@ -109,6 +94,10 @@ struct Rule: Codable, Identifiable, Equatable {
         min(TimerLength.maximum, max(TimerLength.minimum, timerSeconds ?? TimerLength.standard))
     }
     
+    var effectiveUnlockUsageMinutes: Int {
+        min(UnlockAllowance.maximum, max(UnlockAllowance.minimum, unlockUsageMinutes ?? UnlockAllowance.standard))
+    }
+
     /// What the obstacle actually uses; never below the minimum.
     var effectiveStepGoal: Int { max(StepGoal.minimum, stepGoal ?? StepGoal.minimum) }
     var isEnabled = true

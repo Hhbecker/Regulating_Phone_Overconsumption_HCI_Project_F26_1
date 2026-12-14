@@ -17,6 +17,7 @@ struct GrayscaleObstacle: View {
             Button("Got it", action: onComplete)
                 .buttonStyle(TGPrimaryButtonStyle())
                 .padding(.top, 8)
+            ObstacleCloseButton()
         }
     }
 

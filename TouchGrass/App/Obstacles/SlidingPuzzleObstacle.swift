@@ -16,6 +16,7 @@ struct SlidingPuzzleObstacle: View {
                 }
             }
             .frame(maxWidth: 320)
+            ObstacleCloseButton()
         }
     }
 

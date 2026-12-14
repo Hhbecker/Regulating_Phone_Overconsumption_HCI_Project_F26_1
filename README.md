@@ -26,7 +26,6 @@ TouchGrass is an iOS app that puts a **digital obstacle** in front of the apps y
 | Step goal | Walk a set number of steps today |
 | Grayscale | The app opens in black and white |
 
-Finishing the obstacles unlocks the app for 15 minutes.
 
 **Main features**
 
@@ -50,7 +49,7 @@ TouchGrass uses Apple's Screen Time APIs. Rules are stored in a shared App Group
 **Tools**
 
 - A Mac with **Xcode 27** or later (iOS 27 SDK)
-- An **iPhone running iOS 27.2 or later**. The Screen Time features don't work in the Simulator; see [Running the app](#running-the-app).
+- An **iPhone running iOS 26.0 or later**. The Screen Time features don't work in the Simulator; see [Running the app](#running-the-app).
 - An **Apple Developer account** selected in Xcode (needed to sign the Family Controls and App Group entitlements)
 
 **Apple frameworks**
@@ -59,10 +58,6 @@ TouchGrass uses Apple's Screen Time APIs. Rules are stored in a shared App Group
 - FamilyControls, ManagedSettings, ManagedSettingsUI, DeviceActivity: Screen Time authorization, app picking, and shields
 - CoreMotion: step counting for the Step goal obstacle
 - UserNotifications: the "your obstacle is ready" notification
-
-**Swift packages** (Xcode downloads these automatically)
-
-- [WrappingStack](https://github.com/diniska/swiftui-wrapping-stack) 1.1.0 or later: wrapping layout for chips
 
 **Capabilities / entitlements** (already set up in the project)
 

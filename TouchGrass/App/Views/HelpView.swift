@@ -68,7 +68,7 @@ struct HelpView: View {
                     ])
 
                     section("When it kicks in", icon: "clock", points: [
-                        "The obstacle shows up every time you open a blocked app.",
+                        "The obstacle shows up the first time you open a blocked app for the day.",
                         "Once you clear it, you can use that app for your session length (1 to 60 minutes).",
                         "After that, the obstacle comes back. Everything also resets at midnight.",
                         "To change the session length, open the rule and tap **+** or **−** under **Session length**."

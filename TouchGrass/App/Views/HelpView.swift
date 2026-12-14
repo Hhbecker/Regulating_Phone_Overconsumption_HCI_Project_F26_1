@@ -98,7 +98,8 @@ struct HelpView: View {
 
                     section("Getting around", icon: "arrow.uturn.backward", points: [
                         "Swipe in from the left edge of the screen to go back.",
-                        "Tap **?** on any page to come back to this help."
+                        "Tap **?** on any page to come back to this help.",
+                        "Tap the sun or moon button next to Your Rules to make TouchGrass light or dark, or to match your phone."
                     ])
                 }
                 .padding(20)

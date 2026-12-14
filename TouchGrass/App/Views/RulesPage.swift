@@ -24,13 +24,16 @@ struct RulesPage: View {
     var body: some View {
         NavigationStack {
             VStack(spacing: 0) {
-                // Title row: help sits beside the title, well away from the + button.
+                // Title row: help and appearance sit beside the title, well away from the + button.
                 HStack(spacing: 4) {
                     Text("Your Rules")
                         .font(.tgTitle)
                         .foregroundStyle(Color.tgInk)
                         .accessibilityAddTraits(.isHeader)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.8)   // room for both buttons on small iPhones
                     HelpButton()
+                    AppearanceButton()
                     Spacer()
                     Button {
                         var newRule = Rule()

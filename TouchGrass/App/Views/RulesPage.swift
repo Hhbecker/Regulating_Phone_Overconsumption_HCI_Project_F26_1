@@ -1,12 +1,20 @@
 //  RulesPage.swift — list of rules.
 
 import SwiftUI
+import UserNotifications
 
 struct RulesPage: View {
     @EnvironmentObject private var store: RuleStore
     @EnvironmentObject private var screenTime: ScreenTimeManager
+    @Environment(\.scenePhase) private var scenePhase
     @State private var editing: Rule?
     @State private var ruleToDelete: Rule?
+    /// nil until checked. Shields rely on a notification to bring people here.
+    @State private var notificationStatus: UNAuthorizationStatus?
+
+    private var notificationsOff: Bool {
+        notificationStatus == .denied || notificationStatus == .notDetermined
+    }
 
     #if DEBUG
     // Same key the root view uses. Setting it to false swaps the root back to WelcomePage.
@@ -46,6 +54,24 @@ struct RulesPage: View {
                 .padding(.top, 8)
 
                 List {
+                    if notificationsOff {
+                        Section {
+                            Text("Notifications are off, so tapping **See Obstacle** on a blocked app won’t bring you here. You can still open TouchGrass yourself to face your obstacle.")
+                            Button(notificationStatus == .notDetermined ? "Allow notifications" : "Turn on in Settings") {
+                                if notificationStatus == .notDetermined {
+                                    Task {
+                                        _ = try? await UNUserNotificationCenter.current()
+                                            .requestAuthorization(options: [.alert, .sound])
+                                        await refreshNotifications()
+                                    }
+                                } else if let url = URL(string: UIApplication.openSettingsURLString) {
+                                    // Once someone has said no, iOS only lets them change it in Settings.
+                                    UIApplication.shared.open(url)
+                                }
+                            }
+                        }
+                    }
+
                     if !screenTime.isAuthorized {
                         Section {
                             Text("TouchGrass needs Screen Time access before rules can block anything.")
@@ -109,6 +135,11 @@ struct RulesPage: View {
                     #endif
                 }
                 .scrollContentBackground(.hidden)
+                .task { await refreshNotifications() }
+                .onChange(of: scenePhase) { _, phase in
+                    // Pick up changes made in Settings when the person comes back.
+                    if phase == .active { Task { await refreshNotifications() } }
+                }
                 .sheet(item: $editing) { rule in
                     RuleEditorView(rule: rule)
                 }
@@ -142,6 +173,11 @@ struct RulesPage: View {
             .background(Color.tgMint.ignoresSafeArea())
             .toolbar(.hidden, for: .navigationBar)
         }
+    }
+
+    private func refreshNotifications() async {
+        let settings = await UNUserNotificationCenter.current().notificationSettings()
+        notificationStatus = settings.authorizationStatus
     }
 }
 

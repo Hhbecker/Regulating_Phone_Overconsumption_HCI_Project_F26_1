@@ -23,7 +23,7 @@ struct MathObstacle: View {
                 .focused($focused)
             if wrong {
                 Text("Not quite. Here’s a new one.")
-                    .foregroundStyle(.red)
+                    .foregroundStyle(Color.tgWarning)
             }
             Button("Check", action: check)
                 .buttonStyle(TGPrimaryButtonStyle())

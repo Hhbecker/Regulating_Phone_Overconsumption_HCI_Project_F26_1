@@ -48,7 +48,9 @@ final class ShieldConfigurationExtension: ShieldConfigurationDataSource {
             backgroundColor: mint,
             icon: grassIcon,
             subtitle: ShieldConfiguration.Label(
-                text: "This app will not be accessible until the obstacle on TouchGrass is completed",
+                // Mentions opening TouchGrass directly, in case notifications are off and
+                // no notification appears. The app picks up the waiting obstacle on open.
+                text: "Complete your obstacle in TouchGrass to open this app. Tap See Obstacle, then tap the notification, or just open TouchGrass.",
                 color: muted
             ),
             primaryButtonLabel: ShieldConfiguration.Label(text: "See Obstacle", color: onAccent),

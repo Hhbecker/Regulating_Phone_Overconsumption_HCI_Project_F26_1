@@ -63,6 +63,12 @@ extension Color {
     /// depend on a slight difference in shade.
     static let tgCardBorder = adaptive(light: .clear, dark: .clear,
                                        lightHigh: rgb(28, 38, 33), darkHigh: rgb(211, 227, 219))
+    /// Warnings and errors. Darker than the system red (which is about 3.4:1 on cards and
+    /// 2.4:1 on the mint) so it stays readable on both. At least 5:1 on cards and the
+    /// background in every mode, and at least 7:1 with Increase Contrast on. The dark
+    /// versions are a soft pink-red, because a deep red disappears on dark green.
+    static let tgWarning = adaptive(light: rgb(163, 32, 26), dark: rgb(255, 138, 128),
+                                    lightHigh: rgb(122, 23, 18), darkHigh: rgb(255, 180, 171))
 }
 
 /// The standard card background. With Increase Contrast on, it also gets an outline.

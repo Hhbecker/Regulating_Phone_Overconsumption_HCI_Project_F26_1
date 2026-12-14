@@ -156,7 +156,7 @@ struct RuleEditorView: View {
                         }
                         HStack(spacing: 8) {
                             preset("Every day", Set(1...7))
-                            preset("Weekdays", [1, 2, 3, 4, 5])
+                            preset("Weekdays", [2, 3, 4, 5, 6])   // Mon–Fri (1 = Sunday)
                             preset("Weekends", [7, 1])
                         }
                         warning(daysWarning)
@@ -288,7 +288,7 @@ struct RuleEditorView: View {
         }
         .padding(16)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Color.tgCard, in: RoundedRectangle(cornerRadius: 22))
+        .tgCardBackground(cornerRadius: 22)
     }
 
     private func dayButton(weekday: Int, letter: String) -> some View {
@@ -299,7 +299,7 @@ struct RuleEditorView: View {
             Text(letter)
                 .font(.subheadline.bold())
                 .frame(width: 40, height: 40)
-                .foregroundStyle(on ? Color.white : Color.tgForest)
+                .foregroundStyle(on ? Color.tgOnAccent : Color.tgForest)
                 .background(Circle().fill(on ? Color.tgForest : Color.tgChip))
         }
         .buttonStyle(.plain)
@@ -314,7 +314,7 @@ struct RuleEditorView: View {
                 .font(.caption.bold())
                 .padding(.horizontal, 12)
                 .padding(.vertical, 8)
-                .foregroundStyle(selected ? Color.white : Color.tgForest)
+                .foregroundStyle(selected ? Color.tgOnAccent : Color.tgForest)
                 .background(Capsule().fill(selected ? Color.tgForest : Color.tgChip))
         }
         .buttonStyle(.plain)

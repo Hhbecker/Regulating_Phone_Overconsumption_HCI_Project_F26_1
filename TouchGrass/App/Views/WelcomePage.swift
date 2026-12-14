@@ -62,6 +62,7 @@ struct WelcomeView: View {
                         .frame(maxWidth: .infinity)
                         .frame(height: grassHeight)
                         .clipped()
+                        .accessibilityIgnoresInvertColors()   // Smart Invert leaves the artwork alone
                         .accessibilityHidden(true)
                 }
                 .ignoresSafeArea()
@@ -215,9 +216,10 @@ struct PermissionsView: View {
                 } else {
                     Button(action: action) {
                         Text("Allow")
+                            .foregroundStyle(Color.tgOnAccent)  // readable on the accent in light and dark
                             .opacity(loading ? 0 : 1)          // keeps the button the same size
                             .overlay {
-                                if loading { ProgressView().tint(.white) }
+                                if loading { ProgressView().tint(Color.tgOnAccent) }
                             }
                     }
                     .font(.body.bold())
@@ -229,6 +231,6 @@ struct PermissionsView: View {
         }
         .padding(16)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Color.tgCard, in: RoundedRectangle(cornerRadius: 22))
+        .tgCardBackground(cornerRadius: 22)
     }
 }

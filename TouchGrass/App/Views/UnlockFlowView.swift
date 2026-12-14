@@ -12,7 +12,7 @@ struct UnlockFlowView: View {
 
     var body: some View {
         ZStack {
-            (celebrating ? Color.tgSuccessBackground : Color.tgMint).ignoresSafeArea()
+            (celebrating ? Color.tgForest : Color.tgMint).ignoresSafeArea()
             if step < rule.obstacles.count {
                 VStack(spacing: 0) {
                     HStack {

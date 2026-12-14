@@ -12,7 +12,6 @@ struct RuleEditorView: View {
     @State private var showObstacleMenu = false
     @State private var obstacleChipWidth: CGFloat?   // width of the widest obstacle chip
     @State private var confirmingDelete = false
-    @State private var isEditingExisting = false   // captured on appear; drives the title
 
     init(rule: Rule) {
         _rule = State(initialValue: rule)
@@ -156,7 +155,7 @@ struct RuleEditorView: View {
                         }
                         HStack(spacing: 8) {
                             preset("Every day", Set(1...7))
-                            preset("Weekdays", [2, 3, 4, 5, 6])   // Mon–Fri (1 = Sunday)
+                            preset("Weekdays", [1, 2, 3, 4, 5])
                             preset("Weekends", [7, 1])
                         }
                         warning(daysWarning)
@@ -195,10 +194,8 @@ struct RuleEditorView: View {
                 .padding(20)
             }
             .background(Color.tgMint.ignoresSafeArea())
-            .navigationTitle(isEditingExisting ? "Edit rule" : "New rule")
+            .navigationTitle("New rule")
             .navigationBarTitleDisplayMode(.inline)
-            // Snapshot once so the title doesn't flip to "Edit rule" while a new rule's sheet dismisses after saving.
-            .onAppear { isEditingExisting = isExisting }
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Cancel") { dismiss() }
@@ -288,7 +285,7 @@ struct RuleEditorView: View {
         }
         .padding(16)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .tgCardBackground(cornerRadius: 22)
+        .background(Color.tgCard, in: RoundedRectangle(cornerRadius: 22))
     }
 
     private func dayButton(weekday: Int, letter: String) -> some View {
@@ -299,7 +296,7 @@ struct RuleEditorView: View {
             Text(letter)
                 .font(.subheadline.bold())
                 .frame(width: 40, height: 40)
-                .foregroundStyle(on ? Color.tgOnAccent : Color.tgForest)
+                .foregroundStyle(on ? Color.white : Color.tgForest)
                 .background(Circle().fill(on ? Color.tgForest : Color.tgChip))
         }
         .buttonStyle(.plain)
@@ -314,7 +311,7 @@ struct RuleEditorView: View {
                 .font(.caption.bold())
                 .padding(.horizontal, 12)
                 .padding(.vertical, 8)
-                .foregroundStyle(selected ? Color.tgOnAccent : Color.tgForest)
+                .foregroundStyle(selected ? Color.white : Color.tgForest)
                 .background(Capsule().fill(selected ? Color.tgForest : Color.tgChip))
         }
         .buttonStyle(.plain)

@@ -19,7 +19,7 @@ struct MathObstacle: View {
                 .multilineTextAlignment(.center)
                 .font(.title)
                 .padding()
-                .tgCardBackground(cornerRadius: 16)
+                .background(Color.tgCard, in: RoundedRectangle(cornerRadius: 16))
                 .focused($focused)
             if wrong {
                 Text("Not quite. Here’s a new one.")

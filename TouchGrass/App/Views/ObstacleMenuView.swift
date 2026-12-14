@@ -65,6 +65,6 @@ struct ObstacleRow: View {
         }
         .foregroundStyle(Color.tgInk)
         .padding(16)
-        .tgCardBackground(cornerRadius: 22)
+        .background(Color.tgCard, in: RoundedRectangle(cornerRadius: 22))
     }
 }

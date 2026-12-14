@@ -12,14 +12,11 @@ struct WelcomePage: View {
     var body: some View {
         GeometryReader { geo in
             let bottomInset = geo.safeAreaInsets.bottom
-            // Grass scales with the screen: ~24% of the height (220pt on a large iPhone),
-            // kept within sensible bounds for very small or very large screens.
-            let grassHeight = min(max(geo.size.height * 0.24, 140), 240)
 
             // Paged TabView so the user can swipe left/right between onboarding pages;
             // the buttons on each page still advance programmatically.
             TabView(selection: $step) {
-                WelcomeView(bottomInset: bottomInset, grassHeight: grassHeight) { go(to: .obstacles) }
+                WelcomeView(bottomInset: bottomInset) { go(to: .obstacles) }
                     .tag(Step.welcome)
                 ObstacleMenuView { go(to: .permissions) }
                     .padding(.bottom, bottomInset)
@@ -46,7 +43,6 @@ import SwiftUI
 
 struct WelcomeView: View {
     var bottomInset: CGFloat = 0
-    var grassHeight: CGFloat = 220
     var onContinue: () -> Void
     
     var body: some View {
@@ -60,9 +56,8 @@ struct WelcomeView: View {
                         .resizable()
                         .scaledToFill()
                         .frame(maxWidth: .infinity)
-                        .frame(height: grassHeight)
+                        .frame(height: 220)
                         .clipped()
-                        .accessibilityIgnoresInvertColors()   // Smart Invert leaves the artwork alone
                         .accessibilityHidden(true)
                 }
                 .ignoresSafeArea()
@@ -73,8 +68,6 @@ struct WelcomeView: View {
                     HStack {
                         Text("TouchGrass")
                             .font(.system(size: 46, weight: .bold))   // Outfit in the prototype
-                            .lineLimit(1)
-                            .minimumScaleFactor(0.7)   // shrinks slightly on narrow phones instead of wrapping
                         Spacer()
                         HelpButton()
                     }
@@ -91,12 +84,11 @@ struct WelcomeView: View {
                     Button("Get started", action: onContinue)
                         .buttonStyle(TGPrimaryButtonStyle())
                 }
-                // Keeps the buttons above the grass (168pt over 220pt of grass in the original design).
-                .padding(.bottom, grassHeight * 0.76 + bottomInset)
+                .padding(.bottom, 168 + bottomInset)   // keeps the buttons above the grass
             }
             .padding(.horizontal, 28)
             .padding(.top, 40)
-            .fitsScreen()   // scrolls on small phones instead of clipping
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         }
         .foregroundStyle(Color.tgInk)
         .toolbar(.hidden, for: .navigationBar)
@@ -173,7 +165,6 @@ struct PermissionsView: View {
             .accessibilityHint(allGranted ? "" : "Allow both permissions first")
         }
         .padding(24)
-        .fitsScreen()   // scrolls on small phones instead of clipping
         .background(Color.tgMint.ignoresSafeArea())
         .task { await refreshNotifications() }
         .onChange(of: scenePhase) { _, phase in
@@ -216,10 +207,9 @@ struct PermissionsView: View {
                 } else {
                     Button(action: action) {
                         Text("Allow")
-                            .foregroundStyle(Color.tgOnAccent)  // readable on the accent in light and dark
                             .opacity(loading ? 0 : 1)          // keeps the button the same size
                             .overlay {
-                                if loading { ProgressView().tint(Color.tgOnAccent) }
+                                if loading { ProgressView().tint(.white) }
                             }
                     }
                     .font(.body.bold())
@@ -231,6 +221,6 @@ struct PermissionsView: View {
         }
         .padding(16)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .tgCardBackground(cornerRadius: 22)
+        .background(Color.tgCard, in: RoundedRectangle(cornerRadius: 22))
     }
 }

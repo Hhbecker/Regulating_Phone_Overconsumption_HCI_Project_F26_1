@@ -16,14 +16,8 @@ final class ShieldActionExtension: ShieldActionDelegate {
     override func handle(action: ShieldAction, for application: ApplicationToken,
                          completionHandler: @escaping (ShieldActionResponse) -> Void) {
         log.notice("application handler, action=\(String(describing: action))")
-        // The app is known here, so the remembered app isn't needed. Clear it so it can't
-        // be picked up by a later category tap for a different app.
-        UnlockTarget.clearLastShielded()
-
-        // An app blocked through a category isn't in `applicationTokens`. Normally those
-        // taps arrive in the category handler below; this fallback only covers the rare
-        // case where they arrive here instead. It can't tell which category rule covers
-        // the app, so it prefers an active one (see `respond`).
+        // An app blocked through a category isn't in `applicationTokens`, so when no rule
+        // lists it directly, fall back to the rules that block whole categories.
         let rules = RuleArchive.load()
         let listsApp: (Rule) -> Bool = { $0.selection.applicationTokens.contains(application) }
         let listsCategories: (Rule) -> Bool = { !$0.selection.categoryTokens.isEmpty }
@@ -45,9 +39,6 @@ final class ShieldActionExtension: ShieldActionDelegate {
         log.notice("category handler, action=\(String(describing: action))")
         // If iOS didn't identify the app, unlock the whole category instead.
         let target = UnlockTarget.lastShielded ?? .category(category)
-        // Use it once only. iOS may show a shield it built earlier without asking the
-        // configuration extension again, so a leftover value could be a different app.
-        UnlockTarget.clearLastShielded()
         log.notice("category handler: unlocking \(target.key.hasPrefix("a") ? "app" : "whole category")")
         respond(to: action, target: target,
                 matching: { $0.selection.categoryTokens.contains(category) },
@@ -68,16 +59,19 @@ final class ShieldActionExtension: ShieldActionDelegate {
         }
 
         // Prefer a rule that is currently active, so overlapping rules pick the live one.
+        log.notice("respond: loading rules")
         let matches = RuleArchive.load().filter(isBlockedBy)
         log.notice("respond: \(matches.count) matching rules")
         guard let rule = matches.first(where: { $0.isActive() }) ?? matches.first else {
-            log.error("closing: no saved rule matches")
+            log.error("closing: no saved rule matches (loaded \(RuleArchive.load().count) rules)")
             completionHandler(.close)
             return
         }
         Shared.defaults.set(rule.id.uuidString, forKey: Shared.pendingUnlockKey)
+        log.notice("respond: registering target")
         target.register()
         Shared.defaults.set(target.key, forKey: Shared.pendingUnlockTargetKey)
+        log.notice("respond: target registered, queueing notification")
 
         let content = UNMutableNotificationContent()
         content.title = "Open TouchGrass"
@@ -94,3 +88,4 @@ final class ShieldActionExtension: ShieldActionDelegate {
         }
     }
 }
+

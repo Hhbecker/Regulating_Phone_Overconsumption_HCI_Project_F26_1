@@ -8,10 +8,10 @@ struct RulesPage: View {
     @State private var editing: Rule?
     @State private var ruleToDelete: Rule?
 
-    // #if DEBUG
-    // // Same key the root view uses. Setting it to false swaps the root back to WelcomePage.
-    // @AppStorage("didOnboard") private var didOnboard = true
-    // #endif
+    #if DEBUG
+    // Same key the root view uses. Setting it to false swaps the root back to WelcomePage.
+    @AppStorage("didOnboard") private var didOnboard = true
+    #endif
 
     var body: some View {
         NavigationStack {
@@ -100,13 +100,13 @@ struct RulesPage: View {
                         NavigationLink("Try the obstacles") { ObstacleMenuView() }
                     }
 
-                    // #if DEBUG
-                    // Section("Debug") {
-                    //     Button("Replay onboarding") {
-                    //         withAnimation(.easeInOut(duration: 0.35)) { didOnboard = false }
-                    //     }
-                    // }
-                    // #endif
+                    #if DEBUG
+                    Section("Debug") {
+                        Button("Replay onboarding") {
+                            withAnimation(.easeInOut(duration: 0.35)) { didOnboard = false }
+                        }
+                    }
+                    #endif
                 }
                 .scrollContentBackground(.hidden)
                 .sheet(item: $editing) { rule in
@@ -149,7 +149,7 @@ struct RuleRow: View {
     let rule: Rule
 
     private var triggerText: String {
-        "\(rule.effectiveUnlockUsageMinutes) min sessions"
+        "Every open · \(rule.effectiveUnlockUsageMinutes) min sessions"
     }
 
     var body: some View {
@@ -175,7 +175,7 @@ struct UndoBanner: View {
         HStack(spacing: 12) {
             Text("Deleted “\(ruleName)”")
                 .font(.subheadline.bold())
-                .foregroundStyle(Color.tgOnAccent)
+                .foregroundStyle(.white)
                 .lineLimit(1)
             Spacer(minLength: 8)
             Button("Undo", action: onUndo)

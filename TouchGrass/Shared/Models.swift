@@ -111,25 +111,14 @@ struct Rule: Codable, Identifiable, Equatable {
     }
 
     /// True if this rule's day/time window covers `date`.
-    /// For an overnight window (e.g. 10pm–2am), the part after midnight belongs to the day
-    /// the window started, so a Friday-night rule still counts at 1am on Saturday.
     func isActive(at date: Date = .now) -> Bool {
-        guard isEnabled else { return false }
-        if allDay { return appliesToday(date) }
+        guard isEnabled, appliesToday(date) else { return false }
+        if allDay { return true }
         let cal = Calendar.current
         let now = cal.component(.hour, from: date) * 60 + cal.component(.minute, from: date)
         let s = (start.hour ?? 0) * 60 + (start.minute ?? 0)
         let e = (end.hour ?? 0) * 60 + (end.minute ?? 0)
-        if s <= e {
-            return appliesToday(date) && now >= s && now < e
-        }
-        // Overnight window.
-        if now >= s { return appliesToday(date) }
-        if now < e {
-            let previousDay = cal.date(byAdding: .day, value: -1, to: date) ?? date
-            return appliesToday(previousDay)
-        }
-        return false
+        return s <= e ? (now >= s && now < e) : (now >= s || now < e)   // handles overnight windows
     }
 }
 

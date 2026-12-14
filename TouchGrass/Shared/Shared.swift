@@ -17,7 +17,7 @@ enum Shared {
     }
 
     static let rulesKey = "rules.v1"
-    /// Set by the Shield Action extension when someone taps "See Obstacle".
+    /// Set by the Shield Action extension when someone taps "Face my obstacle".
     static let pendingUnlockKey = "pendingUnlockRuleID"
     /// Which single app/category within the rule the person is unlocking (see `UnlockTarget.key`).
     static let pendingUnlockTargetKey = "pendingUnlockTargetKey"
@@ -97,13 +97,8 @@ enum UnlockTarget: Equatable {
 
     /// The shield action for a category doesn't say which app was opened, but the shield
     /// configuration may, right before the shield is shown. It records the app here.
-    /// When iOS doesn't give a token, the old value is cleared so a different app's
-    /// token is never used by mistake.
     static func rememberShielded(_ token: ApplicationToken?) {
-        guard let token else {
-            clearLastShielded()
-            return
-        }
+        guard let token else { return }
         Shared.defaults.set(UnlockTarget.app(token).tokenData, forKey: Shared.lastShieldedAppKey)
     }
 
@@ -111,13 +106,6 @@ enum UnlockTarget: Equatable {
         guard let data = Shared.defaults.data(forKey: Shared.lastShieldedAppKey),
               let token = try? JSONDecoder().decode(ApplicationToken.self, from: data) else { return nil }
         return .app(token)
-    }
-
-    /// Called by the shield action once it has used (or ignored) the remembered app.
-    /// iOS may reuse a shield it already built without asking the configuration extension
-    /// again, so a value left behind could belong to a different app next time.
-    static func clearLastShielded() {
-        Shared.defaults.removeObject(forKey: Shared.lastShieldedAppKey)
     }
 
     static func lookup(key: String) -> UnlockTarget? {

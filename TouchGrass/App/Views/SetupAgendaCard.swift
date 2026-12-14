@@ -1,7 +1,6 @@
 import SwiftUI
 
 struct SetupAgendaCard: View {
-    @Environment(\.colorSchemeContrast) private var contrast
     private let steps = [
         "Learn about the obstacles","Enable permissions",
         "Apply obstacles to apps of your choosing"
@@ -18,7 +17,7 @@ struct SetupAgendaCard: View {
                     HStack(spacing: 12) {
                         Text("\(index + 1)")
                             .font(.system(size: 14, weight: .bold))
-                            .foregroundStyle(Color.tgOnAccent)
+                            .foregroundStyle(.white)
                             .frame(width: 28, height: 28)
                             .background(Color.tgForest, in: Circle())
                             .accessibilityHidden(true)
@@ -35,17 +34,9 @@ struct SetupAgendaCard: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(18)
         .background(
-            // See-through normally; solid with an outline when Increase Contrast is on.
             RoundedRectangle(cornerRadius: 20, style: .continuous)
-                .fill(Color.tgCard.opacity(contrast == .increased ? 1 : 0.7))
+                .fill(Color.tgCard.opacity(0.7))
         )
-        .overlay {
-            if contrast == .increased {
-                RoundedRectangle(cornerRadius: 20, style: .continuous)
-                    .strokeBorder(Color.tgCardBorder, lineWidth: 1.5)
-                    .allowsHitTesting(false)
-            }
-        }
         .foregroundStyle(Color.tgInk)
     }
 }

@@ -31,7 +31,7 @@ struct SlidingPuzzleObstacle: View {
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                     .aspectRatio(1, contentMode: .fit)
                     .foregroundStyle(Color.tgForest)
-                    .tgCardBackground(cornerRadius: 16)
+                    .background(Color.tgCard, in: RoundedRectangle(cornerRadius: 16))
             }
             .buttonStyle(.plain)
             // Swipe a tile toward the empty space to slide it there.

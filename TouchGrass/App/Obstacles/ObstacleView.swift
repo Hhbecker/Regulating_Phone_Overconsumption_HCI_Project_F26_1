@@ -64,7 +64,6 @@ struct ObstacleView: View {
                 case .puzzle:    SlidingPuzzleObstacle(onComplete: finish)
                 case .math:      MathObstacle(onComplete: finish)
                 case .steps:     StepGoalObstacle(goal: stepGoal, onComplete: finish)
-                case .grayscale: GrayscaleObstacle(onComplete: finish)
                 }
             }
             .padding(24)

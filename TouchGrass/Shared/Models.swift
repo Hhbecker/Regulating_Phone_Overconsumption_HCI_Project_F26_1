@@ -5,7 +5,7 @@ import Foundation
 import FamilyControls
 
 enum ObstacleKind: String, Codable, CaseIterable, Identifiable {
-    case timer, puzzle, math, steps, grayscale
+    case timer, puzzle, math, steps
 
     var id: String { rawValue }
 
@@ -15,7 +15,6 @@ enum ObstacleKind: String, Codable, CaseIterable, Identifiable {
         case .puzzle: "Sliding puzzle"
         case .math: "Mental math"
         case .steps: "Step goal"
-        case .grayscale: "Grayscale"
         }
     }
 
@@ -25,7 +24,6 @@ enum ObstacleKind: String, Codable, CaseIterable, Identifiable {
         case .puzzle: "Puzzle"
         case .math: "Math"
         case .steps: "Steps"
-        case .grayscale: "Grayscale"
         }
     }
 
@@ -35,7 +33,6 @@ enum ObstacleKind: String, Codable, CaseIterable, Identifiable {
         case .puzzle: "Slide the tiles back into order, 1 to 8."
         case .math: "Solve one problem in your head, correctly."
         case .steps: "Hit your step goal today to unlock."
-        case .grayscale: "The app opens in black and white."
         }
     }
 
@@ -45,7 +42,6 @@ enum ObstacleKind: String, Codable, CaseIterable, Identifiable {
         case .puzzle: "square.grid.3x3"
         case .math: "plus.forwardslash.minus"
         case .steps: "figure.walk"
-        case .grayscale: "circle.lefthalf.filled"
         }
     }
 }
@@ -130,6 +126,37 @@ struct Rule: Codable, Identifiable, Equatable {
             return appliesToday(previousDay)
         }
         return false
+    }
+}
+
+// MARK: - Reading saved rules
+
+extension Rule {
+    /// Reads a saved rule. Obstacles this version doesn't know, such as the removed
+    /// Grayscale obstacle, are skipped instead of failing. Without this, one rule that
+    /// used Grayscale would stop `RuleArchive.load()` from reading any rules at all.
+    /// If skipping leaves a rule with no obstacles, it gets the timer, so the rule
+    /// still puts something in front of its apps instead of unlocking them for free.
+    /// Any other missing value falls back to its default.
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        self.init()
+        id = try c.decodeIfPresent(UUID.self, forKey: .id) ?? id
+        name = try c.decodeIfPresent(String.self, forKey: .name) ?? name
+        selection = try c.decodeIfPresent(FamilyActivitySelection.self, forKey: .selection) ?? selection
+        weekdays = try c.decodeIfPresent(Set<Int>.self, forKey: .weekdays) ?? weekdays
+        allDay = try c.decodeIfPresent(Bool.self, forKey: .allDay) ?? allDay
+        start = try c.decodeIfPresent(DateComponents.self, forKey: .start) ?? start
+        end = try c.decodeIfPresent(DateComponents.self, forKey: .end) ?? end
+        unlockMinutes = try c.decodeIfPresent(Int.self, forKey: .unlockMinutes) ?? unlockMinutes
+        unlockUsageMinutes = try c.decodeIfPresent(Int.self, forKey: .unlockUsageMinutes)
+        stepGoal = try c.decodeIfPresent(Int.self, forKey: .stepGoal)
+        timerSeconds = try c.decodeIfPresent(Int.self, forKey: .timerSeconds)
+        isEnabled = try c.decodeIfPresent(Bool.self, forKey: .isEnabled) ?? isEnabled
+
+        let savedObstacles = try c.decodeIfPresent([String].self, forKey: .obstacles) ?? []
+        let known = savedObstacles.compactMap(ObstacleKind.init(rawValue:))
+        obstacles = known.isEmpty && !savedObstacles.isEmpty ? [.timer] : known
     }
 }
 

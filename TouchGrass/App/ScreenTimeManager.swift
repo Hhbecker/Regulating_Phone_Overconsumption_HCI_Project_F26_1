@@ -89,9 +89,16 @@ final class ScreenTimeManager: ObservableObject {
             applications: apps,
             categories: categories,
             webDomains: [],
-            threshold: DateComponents(minute: rule.effectiveUnlockUsageMinutes)
+            threshold: DateComponents(minute: rule.effectiveUnlockUsageMinutes),
+            // Only count usage from this unlock onward, so time spent in an earlier
+            // session doesn't immediately trip the threshold again.
+            includesPastActivity: false
         )
         let name = DeviceActivityName.unlock(rule.id, target: target)
+        // Save the new end before stopping the old window. Stopping it makes the monitor
+        // receive intervalDidEnd, and the later end tells it the window was replaced, not
+        // finished, so it leaves the shield down.
+        UnlockWindowEnd.save(end, for: name)
         center.stopMonitoring([name])
         do {
             try center.startMonitoring(name, during: window,

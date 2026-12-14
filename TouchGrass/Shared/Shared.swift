@@ -25,6 +25,38 @@ enum Shared {
     static let unlockTokensKey = "unlockTokens.v1"
     /// The app whose shield was most recently shown (set by the shield configuration extension).
     static let lastShieldedAppKey = "lastShieldedApp"
+    /// Maps an unlock window's activity name to its scheduled end (seconds since 1970).
+    static let unlockWindowEndsKey = "unlockWindowEnds.v1"
+}
+
+// MARK: - When unlock windows are scheduled to end
+
+/// `intervalDidEnd` fires both when an unlock window reaches its scheduled end and when
+/// `stopMonitoring` cancels it early (e.g. a new unlock replacing the old window). Saving the
+/// scheduled end lets the monitor tell the two apart and only re-shield on a real end.
+enum UnlockWindowEnd {
+    /// Callbacks can arrive slightly before the scheduled end, so allow a little slack.
+    private static let tolerance: TimeInterval = 60
+
+    static func save(_ end: Date, for activity: DeviceActivityName) {
+        var map = Shared.defaults.dictionary(forKey: Shared.unlockWindowEndsKey) as? [String: Double] ?? [:]
+        map[activity.rawValue] = end.timeIntervalSince1970
+        Shared.defaults.set(map, forKey: Shared.unlockWindowEndsKey)
+    }
+
+    static func clear(for activity: DeviceActivityName) {
+        var map = Shared.defaults.dictionary(forKey: Shared.unlockWindowEndsKey) as? [String: Double] ?? [:]
+        map[activity.rawValue] = nil
+        Shared.defaults.set(map, forKey: Shared.unlockWindowEndsKey)
+    }
+
+    /// True if the window has reached its scheduled end, false if it was cancelled early.
+    /// Windows with no saved end are treated as finished, matching the old behavior.
+    static func hasEnded(_ activity: DeviceActivityName, at date: Date = .now) -> Bool {
+        let map = Shared.defaults.dictionary(forKey: Shared.unlockWindowEndsKey) as? [String: Double]
+        guard let end = map?[activity.rawValue] else { return true }
+        return date.timeIntervalSince1970 >= end - tolerance
+    }
 }
 
 // MARK: - A single app (or category) within a rule

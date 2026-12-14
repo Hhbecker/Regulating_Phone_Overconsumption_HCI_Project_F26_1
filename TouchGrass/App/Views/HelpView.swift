@@ -130,7 +130,7 @@ struct HelpView: View {
         }
         .padding(16)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Color.tgCard, in: RoundedRectangle(cornerRadius: 22))
+        .tgCardBackground(cornerRadius: 22)
     }
 }
 

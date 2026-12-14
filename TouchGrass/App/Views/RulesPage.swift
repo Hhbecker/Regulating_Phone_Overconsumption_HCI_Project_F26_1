@@ -149,7 +149,7 @@ struct RuleRow: View {
     let rule: Rule
 
     private var triggerText: String {
-        "Every open · \(rule.effectiveUnlockUsageMinutes) min sessions"
+        "\(rule.effectiveUnlockUsageMinutes) min sessions"
     }
 
     var body: some View {
@@ -175,7 +175,7 @@ struct UndoBanner: View {
         HStack(spacing: 12) {
             Text("Deleted “\(ruleName)”")
                 .font(.subheadline.bold())
-                .foregroundStyle(.white)
+                .foregroundStyle(Color.tgOnAccent)
                 .lineLimit(1)
             Spacer(minLength: 8)
             Button("Undo", action: onUndo)

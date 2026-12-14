@@ -28,6 +28,10 @@ nonisolated final class TouchGrassMonitor: DeviceActivityMonitor {
         guard let rule = rule(for: activity) else { return }
 
         if activity.isUnlockWindow {
+            // Stopping a window early (e.g. a new unlock replacing it) also lands here.
+            // Only re-shield when the window actually reached its scheduled end.
+            guard UnlockWindowEnd.hasEnded(activity) else { return }
+            UnlockWindowEnd.clear(for: activity)
             // The unlock is over; bring the obstacle back.
             reshield(rule, activity: activity)
         } else if !rule.allDay {

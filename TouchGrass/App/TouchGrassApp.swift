@@ -30,6 +30,8 @@ struct RootView: View {
     @EnvironmentObject private var screenTime: ScreenTimeManager
     @ObservedObject private var router = Router.shared
     @AppStorage("didOnboard") private var didOnboard = false
+    /// Light, Dark or Match phone, chosen with the button on Your Rules.
+    @AppStorage(AppearanceSetting.storageKey) private var appearance: AppearanceSetting = .system
     @State private var showRules: Bool          // drives the slide
 
     init() {
@@ -54,6 +56,9 @@ struct RootView: View {
         }
         .background(Color.tgMint.ignoresSafeArea())
         .tint(.tgForest)
+        // Apply the saved appearance at launch, and again whenever it changes.
+        .onAppear { appearance.apply() }
+        .onChange(of: appearance) { _, newValue in newValue.apply() }
         .onChange(of: didOnboard) { _, newValue in
             withAnimation(.easeInOut(duration: 0.4)) {
                 showRules = newValue

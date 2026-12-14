@@ -189,7 +189,7 @@ struct RuleEditorView: View {
                                 .frame(maxWidth: .infinity, minHeight: 48)
                         }
                         .buttonStyle(.bordered)
-                        .tint(.red)
+                        .tint(Color.tgWarning)
                     }
                 }
                 .padding(20)
@@ -273,7 +273,7 @@ struct RuleEditorView: View {
         if let text {
             Text(text)
                 .font(.footnote.bold())
-                .foregroundStyle(.red)
+                .foregroundStyle(Color.tgWarning)
         }
     }
 

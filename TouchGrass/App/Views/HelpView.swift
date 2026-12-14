@@ -68,7 +68,7 @@ struct HelpView: View {
                     ])
 
                     section("When it kicks in", icon: "clock", points: [
-                        "The obstacle shows up the first time you open a blocked app for the day.",
+                        "The obstacle shows up when you open a blocked app. Closing and reopening the app during your session won’t bring it back.",
                         "Once you clear it, you can use that app for your session length (1 to 60 minutes).",
                         "After that, the obstacle comes back. Everything also resets at midnight.",
                         "To change the session length, open the rule and tap **+** or **−** under **Session length**."
@@ -91,13 +91,15 @@ struct HelpView: View {
                     section("When you open a blocked app", icon: "lock", points: [
                         "You’ll see a TouchGrass screen instead of the app.",
                         "Tap **See Obstacle**, then tap the notification that appears to open TouchGrass.",
+                        "No notification? Open TouchGrass yourself and your obstacle will be waiting.",
                         "Finish the obstacle and that app unlocks. Your other blocked apps stay blocked.",
                         "Tap **Close App** if you change your mind."
                     ])
 
                     section("Getting around", icon: "arrow.uturn.backward", points: [
                         "Swipe in from the left edge of the screen to go back.",
-                        "Tap **?** on any page to come back to this help."
+                        "Tap **?** on any page to come back to this help.",
+                        "Tap the sun or moon button next to Your Rules to make TouchGrass light or dark, or to match your phone."
                     ])
                 }
                 .padding(20)

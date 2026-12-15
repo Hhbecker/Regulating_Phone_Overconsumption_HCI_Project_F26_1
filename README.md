@@ -24,15 +24,14 @@ TouchGrass is an iOS app that puts a **digital obstacle** in front of the apps y
 | Sliding puzzle | Slide the tiles back into order, 1 to 8 |
 | Mental math | Solve one problem in your head |
 | Step goal | Walk a set number of steps today |
-| Grayscale | The app opens in black and white |
-
 
 **Main features**
 
 - Onboarding that introduces the obstacles and asks for permissions
-- Rules: pick apps, one or more obstacles (run in order), days, times, and when the obstacle kicks in (before opening and/or after X minutes of use)
+- Rules: pick apps, one or more obstacles (run in order), days, times, and your session(how long you want to use the app before the obstacles show up again)
 - Edit a rule by tapping it; delete by swiping left, pressing and holding, or from inside the rule (with Undo)
 - A Help page, reachable from the **?** icon on every screen
+- Switch between light and dark modes of the app
 
 **How it works**
 

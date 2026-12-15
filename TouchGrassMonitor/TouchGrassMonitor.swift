@@ -39,6 +39,11 @@ nonisolated final class TouchGrassMonitor: DeviceActivityMonitor {
         let rule = rule(for: activity)
 
         if activity.isUnlockWindow {
+            // Stopping a window early (e.g. a new unlock replacing it) also lands here,
+            // possibly after the replacement window has already started under the same
+            // name. Only act when the window actually reached its scheduled end.
+            guard UnlockWindowEnd.hasEnded(activity) else { return }
+            UnlockWindowEnd.clear(for: activity)
             // One-off window: it's finished, so stop monitoring it to free the slot.
             DeviceActivityCenter().stopMonitoring([activity])
             // The unlock is over; bring the obstacle back.

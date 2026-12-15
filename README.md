@@ -63,6 +63,8 @@ TouchGrass uses Apple's Screen Time APIs. Rules are stored in a shared App Group
 - Family Controls: `com.apple.developer.family-controls`
 -  Motion usage description, for the step counter
 
+  [Dependency doc](https://docs.google.com/document/d/16zZ4t_oWRPU5qZmjF0taCmuwqvnuihGxQV8w_C_lstw/edit?usp=sharing) 
+
 ## Setup instructions
 
 1. **Clone the repository**

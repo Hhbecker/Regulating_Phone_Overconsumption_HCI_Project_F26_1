@@ -88,7 +88,7 @@ TouchGrass uses Apple's Screen Time APIs. Rules are stored in a shared App Group
 
 2. **Open the project.** Double-click `TouchGrass.xcodeproj`, or run `open TouchGrass.xcodeproj`.
 
-3. **Wait for packages to resolve.** Xcode fetches WrappingStack on first open. If it doesn't, choose **File › Packages › Resolve Package Versions**.
+3. **Wait for packages to resolve.**
 
 4. **Set up signing for all three targets.** In the project editor, open **Signing & Capabilities** for each of `TouchGrass`, `TouchGrassShieldConfiguration`, and `TouchGrassShieldAction`:
    - Turn on **Automatically manage signing**.

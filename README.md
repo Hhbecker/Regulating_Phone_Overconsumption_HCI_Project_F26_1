@@ -128,7 +128,7 @@ There's nothing to install, start, or configure besides the iOS app.
 
 If you need to reset the app, delete it from the phone and run it again from Xcode.
 
-## Usability testing
+## Initial usability testing and evaluation
 
 **Project summary:** The goal of our iPhone app TouchGrass is to help users regulate their use of addictive apps by allowing users to specify obstacles they must overcome (waiting for a timer, solving a math problem, solving a puzzle, etc) before they can access addictive apps.
 

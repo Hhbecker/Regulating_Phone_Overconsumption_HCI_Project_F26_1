@@ -28,10 +28,22 @@ TouchGrass is an iOS app that puts a **digital obstacle** in front of the apps y
 **Main features**
 
 - Onboarding that introduces the obstacles and asks for permissions
+<img width="500" height="1087" alt="Simulator Screenshot - iPhone 17 Pro - 2026-12-14 at 18 18 38" src="https://github.com/user-attachments/assets/79f8c4b9-54ae-4fec-88ab-df8045161944" />
+
+<img width="500" height="1087" alt="Simulator Screenshot - iPhone 17 Pro - 2026-12-14 at 18 18 50" src="https://github.com/user-attachments/assets/4ac581e6-88e5-47f0-b205-6f8be898d091" />
+
 - Rules: pick apps, one or more obstacles (run in order), days, times, and your session(how long you want to use the app before the obstacles show up again)
+<img width="500" height="1087" alt="Simulator Screenshot - iPhone 17 Pro - 2026-12-14 at 18 19 13" src="https://github.com/user-attachments/assets/5252eddb-5753-4bb0-83c7-d5c4f8597cbb" />
+
 - Edit a rule by tapping it; delete by swiping left, pressing and holding, or from inside the rule (with Undo)
+<img width="500" height="1087" alt="Simulator Screenshot - iPhone 17 Pro - 2026-12-14 at 18 24 17" src="https://github.com/user-attachments/assets/14855093-46fa-4b95-a651-8e4364f401fd" />
+
 - A Help page, reachable from the **?** icon on every screen
+<img width="500" height="1087" alt="Simulator Screenshot - iPhone 17 Pro - 2026-12-14 at 18 24 25" src="https://github.com/user-attachments/assets/887ee5ef-270a-4a63-b37d-4323e40e1449" />
+
 - Switch between light and dark modes of the app
+<img width="500" height="1087" alt="Simulator Screenshot - iPhone 17 Pro - 2026-12-14 at 18 26 50" src="https://github.com/user-attachments/assets/6c9c11b7-240d-4d7a-8dae-e2f1a260c159" />
+
 
 **How it works**
 

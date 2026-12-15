@@ -196,10 +196,23 @@ Three Northeastern University graduate students. These participants match our pe
    - **Supporting quote:** “When he tried to open the rule, it only opened up if he clicked its title; the entire card is not clickable.”
 
 ## Known problems
+
+**The grayscale obstacle**
+We originally planned to implement a grayscale obstacle which would turn the phone to grayscale after a certain amount of time on an app. iOS does not allow third party apps to modify the iPhone's color saturation settings so it was not possible for us to implement this obstacle. 
+
+**Picking an entire app group in the app selector**
+The app selector supports selecting individual apps or entire app categories. If the user selects a category, the TouchGrass rule is shared across all apps in the category rather than applying to each app in the category indivdually. This means tackling an obstacle for one app in the category removes the obstacle from all other apps in the category. This is not the intended behavior but iOS does not allow third party apps to see the individual apps in a category so TouchGrass is forced to interact with the category as a whole.  
+
+**Removing apps from the app selector that shouldn’t be blocked**
+There is no way to customize which apps show in the app selector. We did not want the TouchGrass app to show in the app selector because the user might try to create a rule to put an obstacle in front of the TouchGrass app. If the user tries this the rule will not function because we do not want users to be blocked from TouchGrass. 
+
+**Latency issues**
+Sometimes it takes a long time for the app picker to register button presses. Sometimes it takes a long time for the notification access pop-ups to appear. These delays are caused by iOS and there is nothing we can do to speed them up.
+
   
 ## Video Link
 
-https://drive.google.com/drive/u/0/folders/1UqbPZY5AEMfV7mhM_XuehGs4AhAR8W__
+https://drive.google.com/file/d/1zOU123bGaAagGsSMMEtk-wo8mg3n_TjO/view?usp=sharing
 
 ## Credit to AI
 

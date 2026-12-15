@@ -63,6 +63,8 @@ TouchGrass uses Apple's Screen Time APIs. Rules are stored in a shared App Group
 - Family Controls: `com.apple.developer.family-controls`
 -  Motion usage description, for the step counter
 
+  [Dependency doc](https://docs.google.com/document/d/16zZ4t_oWRPU5qZmjF0taCmuwqvnuihGxQV8w_C_lstw/edit?usp=sharing) 
+
 ## Setup instructions
 
 1. **Clone the repository**
@@ -125,3 +127,58 @@ There's nothing to install, start, or configure besides the iOS app.
 - For a quick demo, make a rule with the **Countdown timer** set to 10 seconds on an app like Instagram, set to **Every day** and **All day**.
 
 If you need to reset the app, delete it from the phone and run it again from Xcode.
+
+## Initial usability testing and evaluation
+
+**Project summary:** The goal of our iPhone app TouchGrass is to help users regulate their use of addictive apps by allowing users to specify obstacles they must overcome (waiting for a timer, solving a math problem, solving a puzzle, etc) before they can access addictive apps.
+
+**Research question:** Can a first time user create, modify, or delete a rule putting obstacles in front of one or more apps without help?
+
+**Success criteria:** At least 2 out of 3 users can set a rule in a maximum of 4 minutes.
+
+### Tasks
+
+1. You are spending more time on Instagram than you would like. You have decided that having to solve a math problem before getting access to Instagram would help you use it less compulsively. Show me how you would set that up with TouchGrass.
+2. You’ve realized that the rule you set up isn’t quite working for you because it only pops up when you first open the app. You want to make it also show up at ten-minute intervals while you’re using the app. Show me how you would modify an existing rule to make that change.
+3. You want to delete a rule you’ve already implemented. Show me how you would find a rule and delete it.
+
+### Participants
+
+Three Northeastern University graduate students. These participants match our personas because they are graduate students and iPhone users who find themselves using social media apps more than they would like. They are all interested in reducing their social media/phone usage and finding better ways to regulate their screen time.
+
+### Results
+
+| Task | Success Rate | Median Time | Average Errors | Average SEQ |
+| --- | --- | --- | --- | --- |
+| Task 1 | 3/3 | 5m6s | 1.7 | 4.3 |
+| Task 2 | 2.5/3 | 1m17s | 1 | 4.3 |
+| Task 3 | 2/3 | 44s | 2 | 4 |
+
+**Average SUS score:** 75.8
+
+### Top findings
+
+1. **Rule Creation/Modification Form Confusion:** Three out of three users found the wording of some rule setting options confusing, particularly when trying to change the amount/interval that obstacles kick in.
+   - **Nielsen heuristic:** User control and freedom
+   - **Severity:** 3
+   - **Supporting observation:** There was an issue with finding the correct feature within the create rule page because there are two settings that have similar names.
+
+2. **Rule Deletion:** Two out of three users had a hard time figuring out how to delete rules and were looking for delete buttons in places that they didn’t exist.
+   - **Nielsen heuristic:** Consistency and standards
+   - **Severity:** 3
+   - **Supporting quote:** “I don’t see a delete button, maybe I need to unchoose the activity. Ok, but I can’t save the rule.”
+
+3. **Permissions Problems:** Two out of three users did not understand why they needed to allow screen time permissions.
+   - **Nielsen heuristic:** Help users recognize, diagnose, and recover from errors
+   - **Severity:** 2
+   - **Supporting quote:** On the permissions page: “I need to put math before the video. I don’t know whether I need these things.”
+
+4. **Obstacle Demo Confusion:** Two out of three users thought that they were required to solve or try out an obstacle before creating a rule.
+   - **Nielsen heuristic:** Flexibility and efficiency of use
+   - **Severity:** 2
+   - **Supporting quote:** “Do I need to try all these obstacles?”
+
+5. **Navigation/Haptics:** Three out of three users had issues with the app selection form, and two out of three users felt that touch screen gestures could be improved.
+   - **Nielsen heuristic:** Visibility of system status
+   - **Severity:** 2
+   - **Supporting quote:** “When he tried to open the rule, it only opened up if he clicked its title; the entire card is not clickable.”

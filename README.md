@@ -182,3 +182,11 @@ Three Northeastern University graduate students. These participants match our pe
    - **Nielsen heuristic:** Visibility of system status
    - **Severity:** 2
    - **Supporting quote:** “When he tried to open the rule, it only opened up if he clicked its title; the entire card is not clickable.”
+  
+
+
+## Credit to AI
+
+Claude Code was used to speed up software development. 
+
+

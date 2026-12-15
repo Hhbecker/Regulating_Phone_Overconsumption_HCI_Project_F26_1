@@ -182,8 +182,12 @@ Three Northeastern University graduate students. These participants match our pe
    - **Nielsen heuristic:** Visibility of system status
    - **Severity:** 2
    - **Supporting quote:** “When he tried to open the rule, it only opened up if he clicked its title; the entire card is not clickable.”
-  
 
+## Known problems
+  
+## Video Link
+
+https://drive.google.com/drive/u/0/folders/1UqbPZY5AEMfV7mhM_XuehGs4AhAR8W__
 
 ## Credit to AI
 

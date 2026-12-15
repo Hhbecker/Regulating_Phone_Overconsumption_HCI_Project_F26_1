@@ -18,6 +18,8 @@ Many people spend more time on their phones than they want to, especially on soc
 
 TouchGrass is an iOS app that puts a **digital obstacle** in front of the apps you choose. Before a blocked app opens (or after you've used it for a set number of minutes), you have to complete an obstacle:
 
+[Link to initial protype](https://claude.ai/artifact/YaJ2PHtAREbqeqAZ9CsdKp?sk=RphBDLXsh77adD7rMbJYYw#play-15dd8cd198dd)
+
 | Obstacle | What you do |
 | --- | --- |
 | Countdown timer | Wait out a short timer |

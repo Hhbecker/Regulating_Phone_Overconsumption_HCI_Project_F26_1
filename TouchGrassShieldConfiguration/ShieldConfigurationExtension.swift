@@ -14,22 +14,30 @@ private let log = Logger(subsystem: "com.hbecker.TouchGrass", category: "ShieldC
 
 final class ShieldConfigurationExtension: ShieldConfigurationDataSource {
     // The extension is a separate process, so it can't use the app's Theme.swift.
-    // These mirror the light versions of Color.tgForest / tgMuted / tgOnAccent there.
-    // The background is a little darker than tgMint: it's sampled from the app icon's
-    // background (RGB 158, 213, 183) so the icon blends in.
-    //
-    // These must be plain, fixed colours. The system draws the shield in its own process,
-    // so the ShieldConfiguration is serialized and sent over. Dynamic colours built with
-    // UIColor { traits in ... } can't be sent, and iOS silently falls back to the default
-    // gray shield. The shield therefore uses the same light palette in light and dark mode.
+    // These mirror Color.tgForest / tgMuted / tgOnAccent there, including their dark
+    // versions. In light mode the background is a little darker than tgMint: it's
+    // sampled from the app icon's background (RGB 158, 213, 183) so the icon blends in.
+    // Each colour also has a stronger version for Increase Contrast, matching Theme.swift.
+    private static func adaptive(light: UIColor, dark: UIColor,
+                                 lightHigh: UIColor, darkHigh: UIColor) -> UIColor {
+        UIColor { traits in
+            let high = traits.accessibilityContrast == .high
+            if traits.userInterfaceStyle == .dark { return high ? darkHigh : dark }
+            return high ? lightHigh : light
+        }
+    }
     private static func rgb(_ r: CGFloat, _ g: CGFloat, _ b: CGFloat) -> UIColor {
         UIColor(red: r / 255, green: g / 255, blue: b / 255, alpha: 1)
     }
 
-    private let mint     = rgb(158, 213, 183)
-    private let forest   = rgb(33, 74, 54)
-    private let muted    = rgb(74, 94, 84)
-    private let onAccent = UIColor.white
+    private let mint     = adaptive(light: rgb(158, 213, 183), dark: rgb(15, 31, 24),
+                                    lightHigh: rgb(158, 213, 183), darkHigh: rgb(5, 12, 9))
+    private let forest   = adaptive(light: rgb(33, 74, 54), dark: rgb(127, 211, 175),
+                                    lightHigh: rgb(18, 41, 29), darkHigh: rgb(166, 232, 201))
+    private let muted    = adaptive(light: rgb(74, 94, 84), dark: rgb(169, 191, 180),
+                                    lightHigh: rgb(28, 38, 33), darkHigh: rgb(211, 227, 219))
+    private let onAccent = adaptive(light: .white, dark: rgb(15, 31, 24),
+                                    lightHigh: .white, darkHigh: rgb(5, 12, 9))
 
     // Same artwork as the app icon, bundled in this extension as a plain PNG resource.
     private let grassIcon = UIImage(named: "touchgrassicon")

@@ -214,6 +214,9 @@ Sometimes it takes a long time for the app picker to register button presses. So
 
 https://drive.google.com/file/d/1zOU123bGaAagGsSMMEtk-wo8mg3n_TjO/view?usp=sharing
 
+Task shown in our video: Opening the app, trying out the obstacles, creating a rule for Instagram with a 10-second timer obstacle, and using Instagram with a rule implemented
+Expected result: Instagram is blocked on first open and after 1 minute such that a 10-second timer must be waited out before it can be re-opened.
+
 ## Credit to AI
 
 Claude Code was used to speed up software development. 
